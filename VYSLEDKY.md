@@ -11,7 +11,7 @@ Dátum: 2026-12-03 · seed 42 · celé overenie trvá ~50 s na 4 jadrách (`pyth
 | Šablón | 13, každá presne 1/13 (76 923–76 924 viet) |
 | **F2 parser: veta → AISP presne ako generátor** | **1 000 000 / 1 000 000** |
 | **F4b: falošné poplachy na správnych vetách** | **0 / 1 000 000** |
-| **F4b / F2: pokazené vstupy odhalené so správnym kódom** | **117 692 / 117 692** |
+| **F4b / F2: pokazené vstupy odhalené so správnym kódom** | **137 692 / 137 692** |
 | Oficiálny validator (Rust crate `aisp`) na správnych dokumentoch | 1 000 000 × Platinum (δ 0,82–0,91) |
 | **Oficiálny validator na sémanticky pokazených dokumentoch** | **77 692 / 77 692 × Platinum**, teda ani jeden neodhalil |
 | 30 ručne písaných viet z prvého testu (mimo generátora) | **14 / 30** preložených, zvyšných 16 s presným chybovým kódom |
@@ -34,6 +34,8 @@ Každý riadok: zámerne pokazený vstup → kód, ktorý vrátila F4b/F2.
 | SK `⊘-sort` | typovo nezmyselná klauza („server je pikantný“) | 10 000 | 10 000 |
 | SK `⊘-lex` | neznáme slovo | 10 000 | 10 000 |
 | SK `⊘-arity` | chýbajúci predmet („sudca podpíše“) | 10 000 | 10 000 |
+| SK `⊘-pad` | predmet v zlom páde („sudca podpíše zmluve“, „vyhrá zápasu“) | 10 000 | 10 000 |
+| SK `⊘-cislo` | podmet v množnom čísle („Študenti podpíše objednávku“) | 10 000 | 10 000 |
 
 `⊘-disj` má menej prípadov, lebo sa dá vyrobiť len zo šablóny `T05_match3`, ktorá má v zdrojovom súbore 7 692 viet.
 
@@ -41,6 +43,25 @@ Každý riadok: zámerne pokazený vstup → kód, ktorý vrátila F4b/F2.
 To potvrdzuje zistenie z `FINDINGS.md` (aisp-open-core) na 10 000-krát väčšej vzorke: validator meria
 hustotu symbolov a štruktúru blokov, nie význam. Rust crate `aisp` 0.1.0 má ten istý algoritmus ako npm
 `aisp-validator` (`δ = 0,4 × bloky + 0,6 × väzby`). Overené na zdrojovom kóde aj zhodným δ na rovnakom dokumente.
+
+## Skloňovanie
+
+Každé z 30 podstatných mien má vzor (chlap, hrdina, dub, stroj, žena, mesto) a z neho sa generuje
+všetkých 12 tvarov (6 pádov × 2 čísla) = **360 tvarov**. Ručne sú zapísané len výnimky, ktoré pravidlo
+vzoru nevytvorí: 23 tvarov, napr. `zmlúv`, `vetiev`, `áut`, `vetra`, `servera`, `snehu`, `zákazníci`.
+Rytmický zákon (`faktúram`, ale `cestám`) a pravopis mäkkých spoluhlások (`daždi`, `učitelia`) rieši
+generátor. Žiadne dva rôzne lemy nemajú spoločný tvar. Tabuľka všetkých tvarov: [TVARY.md](TVARY.md).
+
+Parser vďaka tomu rozpozná slovo v ľubovoľnom páde a čísle. Ak je v zlom páde, povie ktorý tvar čakal:
+
+```
+Sudca podpíše zmluve.          ⊘-pad: 'zmluve' je 3. alebo 6. pád j. č. od 'zmluva'; predmet má byť v 4. páde: 'zmluvu'
+Pacient je alergický na lieku. ⊘-pad: 'lieku' je 2. alebo 3. alebo 6. pád j. č. od 'liek'; predmet má byť v 4. páde: 'liek'
+Sudca podpíše zmluvy.          ⊘-cislo: 'zmluvy' je 2. pád j. č. / 1. alebo 4. pád mn. č. od 'zmluva'; …
+```
+
+Milión súvetí sa tým nezmenil: vygenerované 4. pády sú zhodné s pôvodnými ručne zapísanými
+(overené porovnaním obsahu všetkých súborov).
 
 ## 30 referenčných viet (mimo generátora)
 
@@ -84,9 +105,9 @@ Domény `met`, `nat` a `tra` sú zriedkavejšie, lebo ich prísudky prijímajú 
 - **1 000 000 / 1 000 000 pre F2** znamená, že parser je deterministický a presne inverzný ku generátoru.
   Keďže oba zdieľajú lexikón a šablóny, nemeria to schopnosť rozumieť cudziemu textu. Na to sú
   referenčné vety (14/30).
-- **0 falošných poplachov + 117 692 / 117 692 odhalených** je silnejšie tvrdenie: F4b nie je ani
+- **0 falošných poplachov + 137 692 / 137 692 odhalených** je silnejšie tvrdenie: F4b nie je ani
   „všetko zamietni“, ani „všetko prepusť“. Na každý zo 7 typov sémantických chýb z ADR‑002 a na
-  4 typy chýb vo vete odpovie presne správnym kódom.
+  6 typov chýb vo vete odpovie presne správnym kódom.
 - Pokazené vstupy vznikli **jednou mutáciou** správnej vety. Viac chýb naraz ani chyby, ktoré
   náhodou zachovajú význam, sada netestuje.
 - **Typovo správne ≠ zmysluplné:** „Ak strom rastie, faktúra je zaplatená“ je typovo aj logicky v poriadku.

@@ -17,14 +17,34 @@ DOMENY = {
 @dataclass(frozen=True)
 class Podmet:
     domena: str
-    nom: str          # 1. pád (kto? čo?)
-    akuz: str         # 4. pád (koho? čo?)
-    rod: str          # "m" | "ž" | "s"
+    nom: str          # 1. pád jednotného čísla (lemma)
+    vzor: str         # chlap | hrdina | dub | stroj | žena | mesto
+    kmen: str         # kmeň pre ostatné tvary (vietor → vetr-, dážď → dažď-)
     sorty: tuple      # typy, do ktorých patrí
+    vynimky: tuple = ()   # (("pl.2", "zmlúv"), ...) tvary, ktoré nesedia na vzor
 
     @property
     def kluc(self):
         return f"{self.domena}:{self.nom}"
+
+    @property
+    def rod(self):
+        from .tvary import ROD_VZORU
+        return ROD_VZORU[self.vzor]
+
+    @property
+    def zivotny(self):
+        from .tvary import ZIVOTNY_VZOR
+        return self.vzor in ZIVOTNY_VZOR
+
+    @property
+    def tvary(self):
+        from .tvary import sklonuj
+        return sklonuj(self)
+
+    @property
+    def akuz(self):
+        return self.tvary[("sg", 4)]
 
 
 @dataclass(frozen=True)
@@ -36,6 +56,7 @@ class Prisudok:
     argumenty: tuple = ()     # pre každý argument tuple povolených sort
     zvratne: bool = False     # "sa zlomí"
     doplnok: str = ""         # sloveso: pevný objekt ("zľavu"); adj: predložka pred 2. arg ("na")
+    tvar_pl: str = ""         # sloveso v 3. os. množného čísla ("podpíšu"); spona/adj: "sú"
 
     @property
     def kluc(self):
@@ -50,72 +71,75 @@ SORTY = ["Osoba", "Dokument", "Počasie", "Vozidlo", "Miesto", "Liek", "Systém"
          "Jedlo", "Udalosť", "Skupina", "Rastlina", "Súťaž"]
 
 P = Podmet
+# vzory podľa slovenskej gramatiky; výnimky = tvary, ktoré pravidlo vzoru nevytvorí
 PODMETY = [
-    P("biz", "zákazník", "zákazníka", "m", ("Osoba",)),
-    P("biz", "objednávka", "objednávku", "ž", ("Dokument",)),
-    P("biz", "faktúra", "faktúru", "ž", ("Dokument",)),
-    P("met", "dážď", "dážď", "m", ("Počasie",)),
-    P("met", "sneh", "sneh", "m", ("Počasie",)),
-    P("met", "vietor", "vietor", "m", ("Počasie",)),
-    P("edu", "učiteľ", "učiteľa", "m", ("Osoba",)),
-    P("edu", "študent", "študenta", "m", ("Osoba",)),
-    P("edu", "skúška", "skúšku", "ž", ("Udalosť",)),
-    P("tra", "auto", "auto", "s", ("Vozidlo",)),
-    P("tra", "vlak", "vlak", "m", ("Vozidlo",)),
-    P("tra", "cesta", "cestu", "ž", ("Miesto",)),
-    P("med", "pacient", "pacienta", "m", ("Osoba",)),
-    P("med", "liek", "liek", "m", ("Liek",)),
-    P("med", "diagnóza", "diagnózu", "ž", ("Dokument",)),
-    P("law", "sudca", "sudcu", "m", ("Osoba",)),
-    P("law", "zmluva", "zmluvu", "ž", ("Dokument",)),
-    P("law", "žaloba", "žalobu", "ž", ("Dokument", "Súťaž")),
-    P("it", "server", "server", "m", ("Systém",)),
-    P("it", "databáza", "databázu", "ž", ("Systém",)),
-    P("it", "používateľ", "používateľa", "m", ("Osoba",)),
-    P("gas", "kuchár", "kuchára", "m", ("Osoba",)),
-    P("gas", "jedlo", "jedlo", "s", ("Jedlo",)),
-    P("gas", "recept", "recept", "m", ("Dokument",)),
-    P("spo", "hráč", "hráča", "m", ("Osoba",)),
-    P("spo", "zápas", "zápas", "m", ("Udalosť", "Súťaž")),
-    P("spo", "tím", "tím", "m", ("Skupina",)),
-    P("nat", "strom", "strom", "m", ("Rastlina",)),
-    P("nat", "rieka", "rieku", "ž", ("Miesto",)),
-    P("nat", "vetva", "vetvu", "ž", ("Rastlina",)),
+    P("biz", "zákazník", "chlap", "zákazník", ("Osoba",), (("pl.1", "zákazníci"),)),
+    P("biz", "objednávka", "žena", "objednávk", ("Dokument",), (("pl.2", "objednávok"),)),
+    P("biz", "faktúra", "žena", "faktúr", ("Dokument",)),
+    P("met", "dážď", "stroj", "dažď", ("Počasie",)),
+    P("met", "sneh", "dub", "sneh", ("Počasie",), (("sg.6", "snehu"), ("pl.7", "snehmi"))),
+    P("met", "vietor", "dub", "vetr", ("Počasie",), (("sg.2", "vetra"), ("sg.6", "vetri"))),
+    P("edu", "učiteľ", "chlap", "učiteľ", ("Osoba",), (("pl.1", "učitelia"),)),
+    P("edu", "študent", "chlap", "študent", ("Osoba",)),
+    P("edu", "skúška", "žena", "skúšk", ("Udalosť",), (("pl.2", "skúšok"),)),
+    P("tra", "auto", "mesto", "aut", ("Vozidlo",), (("pl.2", "áut"),)),
+    P("tra", "vlak", "dub", "vlak", ("Vozidlo",), (("sg.6", "vlaku"), ("pl.7", "vlakmi"))),
+    P("tra", "cesta", "žena", "cest", ("Miesto",), (("pl.2", "ciest"),)),
+    P("med", "pacient", "chlap", "pacient", ("Osoba",)),
+    P("med", "liek", "dub", "liek", ("Liek",), (("sg.6", "lieku"), ("pl.7", "liekmi"))),
+    P("med", "diagnóza", "žena", "diagnóz", ("Dokument",)),
+    P("law", "sudca", "hrdina", "sudc", ("Osoba",)),
+    P("law", "zmluva", "žena", "zmluv", ("Dokument",), (("pl.2", "zmlúv"),)),
+    P("law", "žaloba", "žena", "žalob", ("Dokument", "Súťaž"), (("pl.2", "žalôb"),)),
+    P("it", "server", "dub", "server", ("Systém",), (("sg.2", "servera"), ("sg.6", "serveri"), ("pl.7", "servermi"))),
+    P("it", "databáza", "žena", "databáz", ("Systém",)),
+    P("it", "používateľ", "chlap", "používateľ", ("Osoba",), (("pl.1", "používatelia"),)),
+    P("gas", "kuchár", "chlap", "kuchár", ("Osoba",)),
+    P("gas", "jedlo", "mesto", "jedl", ("Jedlo",), (("pl.2", "jedál"),)),
+    P("gas", "recept", "dub", "recept", ("Dokument",)),
+    P("spo", "hráč", "chlap", "hráč", ("Osoba",)),
+    P("spo", "zápas", "dub", "zápas", ("Udalosť", "Súťaž"), (("pl.7", "zápasmi"),)),
+    P("spo", "tím", "dub", "tím", ("Skupina",)),
+    P("nat", "strom", "dub", "strom", ("Rastlina",)),
+    P("nat", "rieka", "žena", "riek", ("Miesto",)),
+    P("nat", "vetva", "žena", "vetv", ("Rastlina",), (("pl.2", "vetiev"),)),
 ]
 
 R = Prisudok
 OSOBA = ("Osoba",)
 PRISUDKY = [
-    R("biz", "VIP", "spona", "VIP", (OSOBA,)),
-    R("biz", "Zľava", "sloveso", "dostane", (OSOBA,), doplnok="zľavu"),
-    R("biz", "Zaplatená", "adj", "zaplaten", (("Dokument",),)),
+    R("biz", "VIP", "spona", "VIP", (OSOBA,), tvar_pl="sú"),
+    R("biz", "Zľava", "sloveso", "dostane", (OSOBA,), doplnok="zľavu", tvar_pl="dostanú"),
+    R("biz", "Zaplatená", "adj", "zaplaten", (("Dokument",),), tvar_pl="sú"),
     R("met", "Prší", "nulove", "prší"),
-    R("met", "Mokrá", "adj", "mokr", (("Miesto", "Vozidlo", "Rastlina", "Počasie", "Osoba"),)),
+
+    R("met", "Mokrá", "adj", "mokr", (("Miesto", "Vozidlo", "Rastlina", "Počasie", "Osoba"),), tvar_pl="sú"),
     R("met", "KlesáTeplota", "nulove", "klesá teplota"),
-    R("edu", "Učí", "sloveso", "učí", (OSOBA, OSOBA)),
-    R("edu", "Hodnotený", "adj", "hodnoten", (("Osoba", "Udalosť"),)),
-    R("edu", "Pripravený", "adj", "pripraven", (("Osoba", "Jedlo", "Udalosť", "Systém", "Vozidlo", "Skupina"),)),
-    R("tra", "Stojí", "sloveso", "stojí", (("Vozidlo", "Osoba", "Systém"),)),
-    R("tra", "Preplnená", "adj", "preplnen", (("Miesto", "Vozidlo", "Systém"),)),
-    R("tra", "Zlomí", "sloveso", "zlomí", (("Rastlina",),), zvratne=True),
-    R("med", "Berie", "sloveso", "berie", (OSOBA, ("Liek",))),
-    R("med", "Alergický", "adj", "alergick", (OSOBA, ("Liek", "Jedlo")), doplnok="na"),
-    R("med", "Diagnostikovaný", "adj", "diagnostikovan", (OSOBA,)),
-    R("law", "Podpíše", "sloveso", "podpíše", (OSOBA, ("Dokument",))),
-    R("law", "Platná", "adj", "platn", (("Dokument",),)),
-    R("law", "Zamietne", "sloveso", "zamietne", (OSOBA, ("Dokument",))),
-    R("it", "Beží", "sloveso", "beží", (("Systém", "Vozidlo", "Osoba"),)),
-    R("it", "Dostupná", "adj", "dostupn", (("Systém", "Osoba", "Liek", "Jedlo"),)),
-    R("it", "Odpovie", "sloveso", "odpovie", (("Systém", "Osoba"),)),
-    R("gas", "Pripraví", "sloveso", "pripraví", (OSOBA, ("Jedlo", "Udalosť", "Dokument", "Liek"))),
-    R("gas", "Pikantné", "adj", "pikantn", (("Jedlo",),)),
-    R("gas", "Obsahuje", "sloveso", "obsahuje", (("Jedlo", "Dokument", "Systém"), ("Liek", "Jedlo", "Dokument"))),
-    R("spo", "Vyhrá", "sloveso", "vyhrá", (("Osoba", "Skupina"), ("Súťaž",))),
-    R("spo", "Unavený", "adj", "unaven", (("Osoba", "Skupina"),)),
-    R("spo", "Skóruje", "sloveso", "skóruje", (("Osoba", "Skupina"),)),
-    R("nat", "Rastie", "sloveso", "rastie", (("Rastlina",),)),
-    R("nat", "Vysychá", "sloveso", "vysychá", (("Miesto", "Rastlina"),)),
-    R("nat", "Ohne", "sloveso", "ohne", (("Rastlina",),), zvratne=True),
+
+    R("edu", "Učí", "sloveso", "učí", (OSOBA, OSOBA), tvar_pl="učia"),
+    R("edu", "Hodnotený", "adj", "hodnoten", (("Osoba", "Udalosť"),), tvar_pl="sú"),
+    R("edu", "Pripravený", "adj", "pripraven", (("Osoba", "Jedlo", "Udalosť", "Systém", "Vozidlo", "Skupina"),), tvar_pl="sú"),
+    R("tra", "Stojí", "sloveso", "stojí", (("Vozidlo", "Osoba", "Systém"),), tvar_pl="stoja"),
+    R("tra", "Preplnená", "adj", "preplnen", (("Miesto", "Vozidlo", "Systém"),), tvar_pl="sú"),
+    R("tra", "Zlomí", "sloveso", "zlomí", (("Rastlina",),), zvratne=True, tvar_pl="zlomia"),
+    R("med", "Berie", "sloveso", "berie", (OSOBA, ("Liek",)), tvar_pl="berú"),
+    R("med", "Alergický", "adj", "alergick", (OSOBA, ("Liek", "Jedlo")), doplnok="na", tvar_pl="sú"),
+    R("med", "Diagnostikovaný", "adj", "diagnostikovan", (OSOBA,), tvar_pl="sú"),
+    R("law", "Podpíše", "sloveso", "podpíše", (OSOBA, ("Dokument",)), tvar_pl="podpíšu"),
+    R("law", "Platná", "adj", "platn", (("Dokument",),), tvar_pl="sú"),
+    R("law", "Zamietne", "sloveso", "zamietne", (OSOBA, ("Dokument",)), tvar_pl="zamietnu"),
+    R("it", "Beží", "sloveso", "beží", (("Systém", "Vozidlo", "Osoba"),), tvar_pl="bežia"),
+    R("it", "Dostupná", "adj", "dostupn", (("Systém", "Osoba", "Liek", "Jedlo"),), tvar_pl="sú"),
+    R("it", "Odpovie", "sloveso", "odpovie", (("Systém", "Osoba"),), tvar_pl="odpovedia"),
+    R("gas", "Pripraví", "sloveso", "pripraví", (OSOBA, ("Jedlo", "Udalosť", "Dokument", "Liek")), tvar_pl="pripravia"),
+    R("gas", "Pikantné", "adj", "pikantn", (("Jedlo",),), tvar_pl="sú"),
+    R("gas", "Obsahuje", "sloveso", "obsahuje", (("Jedlo", "Dokument", "Systém"), ("Liek", "Jedlo", "Dokument")), tvar_pl="obsahujú"),
+    R("spo", "Vyhrá", "sloveso", "vyhrá", (("Osoba", "Skupina"), ("Súťaž",)), tvar_pl="vyhrajú"),
+    R("spo", "Unavený", "adj", "unaven", (("Osoba", "Skupina"),), tvar_pl="sú"),
+    R("spo", "Skóruje", "sloveso", "skóruje", (("Osoba", "Skupina"),), tvar_pl="skórujú"),
+    R("nat", "Rastie", "sloveso", "rastie", (("Rastlina",),), tvar_pl="rastú"),
+    R("nat", "Vysychá", "sloveso", "vysychá", (("Miesto", "Rastlina"),), tvar_pl="vysychajú"),
+    R("nat", "Ohne", "sloveso", "ohne", (("Rastlina",),), zvratne=True, tvar_pl="ohnú"),
 ]
 
 PODMET = {p.kluc: p for p in PODMETY}
@@ -135,8 +159,9 @@ def povolene_podmety(povolene):
     return [p.kluc for p in PODMETY if any(s in povolene for s in p.sorty)]
 
 
-def adj_tvar(kmen, rod):
-    return kmen + KONCOVKA[rod]
+def adj_tvar(kmen, rod, cislo="sg", zivotny=None):
+    from .tvary import adj_tvar as _a
+    return _a(kmen, rod, cislo, zivotny)
 
 
 # ---------- export ----------
@@ -190,11 +215,13 @@ def lexikon_json():
         "verzia": "0.1.0",
         "domeny": DOMENY,
         "sorty": SORTY,
-        "podmety": [dict(kluc=p.kluc, domena=p.domena, nom=p.nom, akuz=p.akuz, rod=p.rod, sorty=list(p.sorty))
+        "podmety": [dict(kluc=p.kluc, domena=p.domena, nom=p.nom, akuz=p.akuz, rod=p.rod, zivotny=p.zivotny,
+                         vzor=p.vzor, sorty=list(p.sorty),
+                         tvary={f"{c}.{pad}": v for (c, pad), v in p.tvary.items()})
                     for p in PODMETY],
         "prisudky": [dict(kluc=r.kluc, domena=r.domena, symbol=r.symbol, druh=r.druh, tvar=r.tvar,
                           arita=r.arita, argumenty=[list(a) for a in r.argumenty],
-                          zvratne=r.zvratne, doplnok=r.doplnok) for r in PRISUDKY],
+                          zvratne=r.zvratne, doplnok=r.doplnok, tvar_pl=r.tvar_pl) for r in PRISUDKY],
     }
 
 

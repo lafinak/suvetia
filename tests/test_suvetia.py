@@ -46,6 +46,12 @@ def test_t13_zla_vetva():
     ("Server je pikantný.", "⊘-sort"),
     ("Ak pacient berie, liek je dostupný.", "⊘-arity"),
     ("Ak kocúr spí, cesta je mokrá.", "⊘-lex"),
+    ("Sudca podpíše zmluve.", "⊘-pad"),
+    ("Sudcu podpíše zmluvu.", "⊘-pad"),
+    ("Pacient je alergický na lieku.", "⊘-pad"),
+    ("Sudcovia podpíšu zmluvu.", "⊘-cislo"),
+    ("Sudca podpíše zmluvy.", "⊘-cislo"),
+    ("Ak sú cesty mokré, auto stojí.", "⊘-cislo"),
 ])
 def test_f2_chyby(veta, kod):
     with pytest.raises(Chyba) as e:
@@ -89,3 +95,25 @@ def test_match_sablony_su_disjoint_a_exhaustive():
             chyby = []
             kontrola_match(s["f"](F), chyby)
             assert chyby == [], k
+
+
+@pytest.mark.parametrize("nom,ocak", [
+    ("zmluva", "zmluva zmluvy zmluve zmluvu zmluve zmluvou | zmluvy zmlúv zmluvám zmluvy zmluvách zmluvami"),
+    ("sudca", "sudca sudcu sudcovi sudcu sudcovi sudcom | sudcovia sudcov sudcom sudcov sudcoch sudcami"),
+    ("učiteľ", "učiteľ učiteľa učiteľovi učiteľa učiteľovi učiteľom | učitelia učiteľov učiteľom učiteľov učiteľoch učiteľmi"),
+    ("dážď", "dážď dažďa dažďu dážď daždi dažďom | dažde dažďov dažďom dažde dažďoch dažďami"),
+    ("vietor", "vietor vetra vetru vietor vetri vetrom | vetry vetrov vetrom vetry vetroch vetrami"),
+    ("faktúra", "faktúra faktúry faktúre faktúru faktúre faktúrou | faktúry faktúr faktúram faktúry faktúrach faktúrami"),
+    ("auto", "auto auta autu auto aute autom | autá áut autám autá autách autami"),
+])
+def test_sklonovanie(nom, ocak):
+    from suvetia.lexikon import PODMETY
+    from suvetia.tvary import PADY
+    p = next(x for x in PODMETY if x.nom == nom)
+    t = p.tvary
+    assert " ".join(t[("sg", k)] for k in PADY) + " | " + " ".join(t[("pl", k)] for k in PADY) == ocak
+
+
+def test_tvary_su_jednoznacne_medzi_slovami():
+    from suvetia.f2_parser import FORMY
+    assert all(len({p.nom for p, _, _ in v}) == 1 for v in FORMY.values())

@@ -7,7 +7,7 @@ a sémantickou validáciou (F4b) podľa ADR‑002.
 Každé súvetie má svoj AISP zápis, ktorý vzniká **konštrukciou** z rovnakých klauz. Nepíše ho človek ani AI,
 preto je sada použiteľná ako golden set.
 
-Výsledky merania: **[VYSLEDKY.md](VYSLEDKY.md)** · Ukážky viet: **[UKAZKY.md](UKAZKY.md)**
+Výsledky merania: **[VYSLEDKY.md](VYSLEDKY.md)** · Ukážky viet: **[UKAZKY.md](UKAZKY.md)** · Všetky tvary slov: **[TVARY.md](TVARY.md)**
 
 ## Čo je v repe
 
@@ -16,7 +16,7 @@ Výsledky merania: **[VYSLEDKY.md](VYSLEDKY.md)** · Ukážky viet: **[UKAZKY.md
 | `lexikon/lexikon.aisp` | lexikón ako AISP dokument: 12 typov (sort), 30 podmetov, 30 predikátov s aritou a typmi argumentov |
 | `lexikon/lexikon.json` | to isté + slovenské tvary (1. a 4. pád, rod) |
 | `data/suvetia_000…009.jsonl.gz` | **1 000 000 súvetí** (10 × 100 000, 13 šablón po ~76 900), každé so slovenskou vetou a AISP |
-| `data/negativne.jsonl.gz` | 117 692 zámerne pokazených AISP a viet s očakávaným chybovým kódom |
+| `data/negativne.jsonl.gz` | 137 692 zámerne pokazených AISP a viet s očakávaným chybovým kódom |
 | `data/statistika.json` | rozdelenie podľa šablón a domén |
 | `suvetia/` | Python balík: lexikón, šablóny, generátor, F2 parser, F4b, overenie |
 | `rust_validator/` | hromadná validácia oficiálnym Rust crate [`aisp`](https://crates.io/crates/aisp) |
@@ -75,6 +75,8 @@ python3 -m suvetia "Ak pacient berie, liek je dostupný."
 |---|---|---|
 | `⊘-lex` | F2, F4b | neznáme slovo / predikát / term |
 | `⊘-zhoda` | F2 | prídavné meno nesedí s rodom podmetu |
+| `⊘-pad` | F2 | známe slovo v zlom páde („sudca podpíše **zmluve**“ → má byť `zmluvu`) |
+| `⊘-cislo` | F2 | množné číslo („**sudcovia** podpíšu“): parser ho rozpozná, ale AISP mapovanie zatiaľ nie je dohodnuté |
 | `⊘-arity` | F2, F4b | zlý počet argumentov |
 | `⊘-sort` | F2, F4b | argument zlého typu („server je pikantný“) |
 | `⊘-syntax` | F2, F4b | štruktúra, ktorú nepoznáme |
@@ -136,11 +138,20 @@ python3 -m suvetia "Ak prší, cesta je mokrá; ak auto stojí, cesta nie je mok
 
 ## Pridať nové slovo
 
-Všetko je v `suvetia/lexikon.py`. Nový podmet:
+Všetko je v `suvetia/lexikon.py`. Nový podmet sa zapíše **vzorom** a kmeňom. Všetkých 12 tvarov
+(6 pádov × 2 čísla) potom vytvorí `suvetia/tvary.py`. Tvary, ktoré pravidlo vzoru nevytvorí, sa
+zapíšu ako výnimky:
 
 ```python
-P("med", "lekár", "lekára", "m", ("Osoba",)),
+#  doména  1. pád   vzor     kmeň    typy          výnimky
+P("med", "lekár", "chlap", "lekár", ("Osoba",)),
+P("law", "listina", "žena", "listin", ("Dokument",), (("pl.2", "listín"),)),  # 2. pád mn. č. sa predlžuje
+P("nat", "jazero", "mesto", "jazer", ("Miesto",), (("pl.2", "jazier"),)),
 ```
+
+Vzory: `chlap`, `hrdina` (mužský životný), `dub`, `stroj` (mužský neživotný), `žena` (ženský),
+`mesto` (stredný). Zatiaľ chýbajú `dedo`, `kuli`, `ulica`, `dlaň`, `kosť`, `srdce`, `vysvedčenie`
+a `dievča`, lebo ich žiadne zo súčasných 30 slov nepotrebuje. Výsledok skontroluj v `TVARY.md`.
 
 Nový prísudok (`je zdravý`, 1 argument typu Osoba):
 

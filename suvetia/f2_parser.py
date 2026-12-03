@@ -2,12 +2,15 @@
 
 Klauzu rozoberá po slovách cez lexikón (pád, rod, negácia predponou ne-, „nie je“),
 kontroluje zhodu rodu, aritu a typy. Súvetie rozpozná podľa spojok (šablón).
-Neznáme slovo → ⊘-lex, zlý rod prídavného mena → ⊘-zhoda, chýbajúci/navyše
-argument → ⊘-arity, argument zlého typu → ⊘-sort, nerozpoznaná štruktúra → ⊘-syntax.
+Podstatné mená rozpozná v každom páde a čísle (tvary generuje suvetia/tvary.py podľa vzorov).
+Neznáme slovo → ⊘-lex, zlý rod prídavného mena → ⊘-zhoda, známe slovo v zlom páde → ⊘-pad,
+množné číslo (zatiaľ bez AISP mapovania) → ⊘-cislo, chýbajúci/navyše argument → ⊘-arity,
+argument zlého typu → ⊘-sort, nerozpoznaná štruktúra → ⊘-syntax.
 """
 import re
 
-from .lexikon import PODMET, PODMETY, PRISUDKY, KONCOVKA, ma_sortu
+from .lexikon import PODMET, PODMETY, PRISUDKY, KONCOVKA, ma_sortu, adj_tvar
+from .tvary import NAZOV_PADU
 from . import logika as L
 
 
@@ -19,9 +22,12 @@ class Chyba(ValueError):
 
 # ---------- indexy lexikónu ----------
 
-NOM = {p.nom: p for p in PODMETY}
-AKUZ = {p.akuz: p for p in PODMETY}
+FORMY = {}            # tvar → [(podmet, číslo, pád), ...]  (všetky pády oboch čísel)
+for _p in PODMETY:
+    for (_c, _pad), _tvar in _p.tvary.items():
+        FORMY.setdefault(_tvar, []).append((_p, _c, _pad))
 ROD_PODLA_KONCOVKY = {v: k for k, v in KONCOVKA.items()}
+SLOVESA_PL = {}       # „podpíšu“, „nepodpíšu“ → prisudok (množné číslo)
 
 SLOVESA = {}          # tvar → (prisudok, kladna)
 ADJ = {}              # kmeň → prisudok
@@ -31,6 +37,7 @@ for r in PRISUDKY:
     if r.druh == "sloveso":
         SLOVESA[r.tvar] = (r, True)
         SLOVESA["ne" + r.tvar] = (r, False)
+        SLOVESA_PL[r.tvar_pl] = SLOVESA_PL["ne" + r.tvar_pl] = r
     elif r.druh == "adj":
         ADJ[r.tvar] = r
     elif r.druh == "spona":
@@ -41,11 +48,41 @@ for r in PRISUDKY:
 
 
 def _adj(slovo):
-    """'mokrá' → (prisudok, rod) alebo None"""
+    """'mokrá' → (prisudok, rod) · 'mokrí' → (prisudok, 'pl') · inak None"""
     for kmen, r in ADJ.items():
-        if slovo.startswith(kmen) and slovo[len(kmen):] in ROD_PODLA_KONCOVKY:
-            return r, ROD_PODLA_KONCOVKY[slovo[len(kmen):]]
+        if slovo.startswith(kmen):
+            konc = slovo[len(kmen):]
+            if konc in ROD_PODLA_KONCOVKY:
+                return r, ROD_PODLA_KONCOVKY[konc]
+            if konc == "í":
+                return r, "pl"
     return None
+
+
+def _podst(slovo, pad, rola):
+    """Známe podstatné meno v požadovanom páde jednotného čísla, inak presná chyba."""
+    if slovo not in FORMY:
+        raise Chyba("⊘-lex", f"neznámy {rola} '{slovo}'")
+    citania = FORMY[slovo]
+    for p, c, k in citania:
+        if c == "sg" and k == pad:
+            return p
+    p = citania[0][0]
+    opis = _opis_tvaru(citania)
+    if any(c == "pl" and k == pad for _, c, k in citania):
+        raise Chyba("⊘-cislo", f"'{slovo}' je {opis} od '{p.nom}'; množné číslo zatiaľ nemá AISP mapovanie, "
+                               f"{rola} v jednotnom čísle: '{p.tvary[('sg', pad)]}'")
+    raise Chyba("⊘-pad", f"'{slovo}' je {opis} od '{p.nom}'; {rola} má byť v {pad}. páde: '{p.tvary[('sg', pad)]}'")
+
+
+def _opis_tvaru(citania):
+    """[(p,'sg',3),(p,'sg',6),(p,'pl',1)] → '3. alebo 6. pád j. č. / 1. pád mn. č.'"""
+    casti = []
+    for c, nazov in (("sg", "j. č."), ("pl", "mn. č.")):
+        pady = sorted({k for _, cc, k in citania if cc == c})
+        if pady:
+            casti.append(" alebo ".join(f"{k}." for k in pady) + f" pád {nazov}")
+    return " / ".join(casti)
 
 
 def _over(r, args):
@@ -76,6 +113,8 @@ def parse_klauza(text, kontext=None):
     if not t:
         raise Chyba("⊘-syntax", "prázdna klauza")
     cela = " ".join(t)
+    if "sú" in t or any(w in SLOVESA_PL and w not in SLOVESA for w in t):
+        raise Chyba("⊘-cislo", f"množné číslo v '{text}' zatiaľ nemá AISP mapovanie (termy sú jednotlivé objekty)")
     if cela in NULOVE:
         r, k = NULOVE[cela]
         return r.kluc, (), k
@@ -90,7 +129,7 @@ def parse_klauza(text, kontext=None):
         if not pred_je:                       # inverzia "je X P" alebo elipsa "je P" / "nie je P"
             if not za_je:
                 raise Chyba("⊘-syntax", f"'{text}'")
-            if za_je[0] in NOM:
+            if za_je[0] in FORMY:
                 podmet_slovo, zvysok = za_je[0], za_je[1:]
             else:
                 podmet_slovo, zvysok, elipsa = None, za_je, True
@@ -98,9 +137,7 @@ def parse_klauza(text, kontext=None):
             podmet_slovo, zvysok = pred_je[0], za_je
         else:
             raise Chyba("⊘-syntax", f"nečakané slová pred 'je': {' '.join(pred_je)}")
-        if podmet_slovo is not None and podmet_slovo not in NOM:
-            raise Chyba("⊘-lex", f"neznámy podmet '{podmet_slovo}'")
-        s = NOM[podmet_slovo] if podmet_slovo else None
+        s = _podst(podmet_slovo, 1, "podmet") if podmet_slovo else None
         if not zvysok:
             raise Chyba("⊘-syntax", f"chýba prísudok v '{text}'")
         hodnota, zvysok = zvysok[0], zvysok[1:]
@@ -112,6 +149,8 @@ def parse_klauza(text, kontext=None):
             if not a:
                 raise Chyba("⊘-lex", f"neznámy prísudok '{hodnota}'")
             r, rod = a
+            if rod == "pl":
+                raise Chyba("⊘-cislo", f"'{hodnota}' je množné číslo; s 'je' má byť jednotné")
         doplnene = []
         if elipsa:
             doplnene, rovnaky = _elipsa(r, kontext)
@@ -119,16 +158,14 @@ def parse_klauza(text, kontext=None):
             doplnene = doplnene[1:] if rovnaky else []
         if rod is not None:
             if rod != s.rod:
-                spravne = r.tvar + KONCOVKA[s.rod]
+                spravne = adj_tvar(r.tvar, s.rod)
                 raise Chyba("⊘-zhoda", f"'{s.nom}' je rodu {s.rod}, má byť '{spravne}', nie '{hodnota}'")
         args = [s]
         if not zvysok and doplnene:
             args += doplnene
         if zvysok:
             if r.doplnok and zvysok[0] == r.doplnok and len(zvysok) == 2:
-                if zvysok[1] not in AKUZ:
-                    raise Chyba("⊘-lex", f"neznámy predmet '{zvysok[1]}'")
-                args.append(AKUZ[zvysok[1]])
+                args.append(_podst(zvysok[1], 4, "predmet"))
             else:
                 raise Chyba("⊘-arity" if r.arita == 1 else "⊘-syntax", f"nadbytočné slová: {' '.join(zvysok)}")
         _over(r, args)
@@ -137,7 +174,7 @@ def parse_klauza(text, kontext=None):
     # sloveso: "X [sa] V [doplnok] [Y]"
     idx = [i for i, w in enumerate(t) if w in SLOVESA]
     if len(idx) != 1:
-        nezname = [w for w in t if w not in NOM and w not in AKUZ and w != "sa"]
+        nezname = [w for w in t if w not in FORMY and w != "sa"]
         raise Chyba("⊘-lex", f"nenašiel som jedno známe sloveso v '{text}' (neznáme: {', '.join(nezname) or '—'})")
     i = idx[0]
     r, kladna = SLOVESA[t[i]]
@@ -151,8 +188,7 @@ def parse_klauza(text, kontext=None):
         raise Chyba("⊘-syntax", f"chýba 'sa' pri '{t[i]}'")
     if len(pred) > 1:
         raise Chyba("⊘-syntax", f"očakávaný jeden podmet pred '{t[i]}'")
-    if pred and pred[0] not in NOM:
-        raise Chyba("⊘-lex", f"neznámy podmet '{pred[0]}'")
+    podmet = _podst(pred[0], 1, "podmet") if pred else None
     if r.doplnok:
         if za and za[0] == r.doplnok:
             za = za[1:]
@@ -160,11 +196,9 @@ def parse_klauza(text, kontext=None):
             raise Chyba("⊘-syntax", f"očakávané '{r.doplnok}' za '{t[i]}'")
     predmety = []
     for w in za:
-        if w not in AKUZ:
-            raise Chyba("⊘-lex", f"neznámy predmet '{w}'")
-        predmety.append(AKUZ[w])
-    if pred:
-        args = [NOM[pred[0]]] + predmety
+        predmety.append(_podst(w, 4, "predmet"))
+    if podmet:
+        args = [podmet] + predmety
     else:                                   # elipsa: "ak nepodpíše", "dostane zľavu"
         doplnene, rovnaky = _elipsa(r, kontext)
         args = doplnene if (rovnaky and not predmety) else [doplnene[0]] + predmety

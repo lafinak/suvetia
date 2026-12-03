@@ -33,9 +33,25 @@
    "nom": "zákazník",
    "akuz": "zákazníka",
    "rod": "m",
+   "zivotny": true,
+   "vzor": "chlap",
    "sorty": [
     "Osoba"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "zákazník",
+    "sg.2": "zákazníka",
+    "sg.3": "zákazníkovi",
+    "sg.4": "zákazníka",
+    "sg.6": "zákazníkovi",
+    "sg.7": "zákazníkom",
+    "pl.1": "zákazníci",
+    "pl.2": "zákazníkov",
+    "pl.3": "zákazníkom",
+    "pl.4": "zákazníkov",
+    "pl.6": "zákazníkoch",
+    "pl.7": "zákazníkmi"
+   }
   },
   {
    "kluc": "biz:objednávka",
@@ -43,9 +59,25 @@
    "nom": "objednávka",
    "akuz": "objednávku",
    "rod": "ž",
+   "zivotny": false,
+   "vzor": "žena",
    "sorty": [
     "Dokument"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "objednávka",
+    "sg.2": "objednávky",
+    "sg.3": "objednávke",
+    "sg.4": "objednávku",
+    "sg.6": "objednávke",
+    "sg.7": "objednávkou",
+    "pl.1": "objednávky",
+    "pl.2": "objednávok",
+    "pl.3": "objednávkam",
+    "pl.4": "objednávky",
+    "pl.6": "objednávkach",
+    "pl.7": "objednávkami"
+   }
   },
   {
    "kluc": "biz:faktúra",
@@ -53,9 +85,25 @@
    "nom": "faktúra",
    "akuz": "faktúru",
    "rod": "ž",
+   "zivotny": false,
+   "vzor": "žena",
    "sorty": [
     "Dokument"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "faktúra",
+    "sg.2": "faktúry",
+    "sg.3": "faktúre",
+    "sg.4": "faktúru",
+    "sg.6": "faktúre",
+    "sg.7": "faktúrou",
+    "pl.1": "faktúry",
+    "pl.2": "faktúr",
+    "pl.3": "faktúram",
+    "pl.4": "faktúry",
+    "pl.6": "faktúrach",
+    "pl.7": "faktúrami"
+   }
   },
   {
    "kluc": "met:dážď",
@@ -63,9 +111,25 @@
    "nom": "dážď",
    "akuz": "dážď",
    "rod": "m",
+   "zivotny": false,
+   "vzor": "stroj",
    "sorty": [
     "Počasie"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "dážď",
+    "sg.2": "dažďa",
+    "sg.3": "dažďu",
+    "sg.4": "dážď",
+    "sg.6": "daždi",
+    "sg.7": "dažďom",
+    "pl.1": "dažde",
+    "pl.2": "dažďov",
+    "pl.3": "dažďom",
+    "pl.4": "dažde",
+    "pl.6": "dažďoch",
+    "pl.7": "dažďami"
+   }
   },
   {
    "kluc": "met:sneh",
@@ -73,9 +137,25 @@
    "nom": "sneh",
    "akuz": "sneh",
    "rod": "m",
+   "zivotny": false,
+   "vzor": "dub",
    "sorty": [
     "Počasie"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "sneh",
+    "sg.2": "snehu",
+    "sg.3": "snehu",
+    "sg.4": "sneh",
+    "sg.6": "snehu",
+    "sg.7": "snehom",
+    "pl.1": "snehy",
+    "pl.2": "snehov",
+    "pl.3": "snehom",
+    "pl.4": "snehy",
+    "pl.6": "snehoch",
+    "pl.7": "snehmi"
+   }
   },
   {
    "kluc": "met:vietor",
@@ -83,9 +163,25 @@
    "nom": "vietor",
    "akuz": "vietor",
    "rod": "m",
+   "zivotny": false,
+   "vzor": "dub",
    "sorty": [
     "Počasie"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "vietor",
+    "sg.2": "vetra",
+    "sg.3": "vetru",
+    "sg.4": "vietor",
+    "sg.6": "vetri",
+    "sg.7": "vetrom",
+    "pl.1": "vetry",
+    "pl.2": "vetrov",
+    "pl.3": "vetrom",
+    "pl.4": "vetry",
+    "pl.6": "vetroch",
+    "pl.7": "vetrami"
+   }
   },
   {
    "kluc": "edu:učiteľ",
@@ -93,9 +189,25 @@
    "nom": "učiteľ",
    "akuz": "učiteľa",
    "rod": "m",
+   "zivotny": true,
+   "vzor": "chlap",
    "sorty": [
     "Osoba"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "učiteľ",
+    "sg.2": "učiteľa",
+    "sg.3": "učiteľovi",
+    "sg.4": "učiteľa",
+    "sg.6": "učiteľovi",
+    "sg.7": "učiteľom",
+    "pl.1": "učitelia",
+    "pl.2": "učiteľov",
+    "pl.3": "učiteľom",
+    "pl.4": "učiteľov",
+    "pl.6": "učiteľoch",
+    "pl.7": "učiteľmi"
+   }
   },
   {
    "kluc": "edu:študent",
@@ -103,9 +215,25 @@
    "nom": "študent",
    "akuz": "študenta",
    "rod": "m",
+   "zivotny": true,
+   "vzor": "chlap",
    "sorty": [
     "Osoba"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "študent",
+    "sg.2": "študenta",
+    "sg.3": "študentovi",
+    "sg.4": "študenta",
+    "sg.6": "študentovi",
+    "sg.7": "študentom",
+    "pl.1": "študenti",
+    "pl.2": "študentov",
+    "pl.3": "študentom",
+    "pl.4": "študentov",
+    "pl.6": "študentoch",
+    "pl.7": "študentmi"
+   }
   },
   {
    "kluc": "edu:skúška",
@@ -113,9 +241,25 @@
    "nom": "skúška",
    "akuz": "skúšku",
    "rod": "ž",
+   "zivotny": false,
+   "vzor": "žena",
    "sorty": [
     "Udalosť"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "skúška",
+    "sg.2": "skúšky",
+    "sg.3": "skúške",
+    "sg.4": "skúšku",
+    "sg.6": "skúške",
+    "sg.7": "skúškou",
+    "pl.1": "skúšky",
+    "pl.2": "skúšok",
+    "pl.3": "skúškam",
+    "pl.4": "skúšky",
+    "pl.6": "skúškach",
+    "pl.7": "skúškami"
+   }
   },
   {
    "kluc": "tra:auto",
@@ -123,9 +267,25 @@
    "nom": "auto",
    "akuz": "auto",
    "rod": "s",
+   "zivotny": false,
+   "vzor": "mesto",
    "sorty": [
     "Vozidlo"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "auto",
+    "sg.2": "auta",
+    "sg.3": "autu",
+    "sg.4": "auto",
+    "sg.6": "aute",
+    "sg.7": "autom",
+    "pl.1": "autá",
+    "pl.2": "áut",
+    "pl.3": "autám",
+    "pl.4": "autá",
+    "pl.6": "autách",
+    "pl.7": "autami"
+   }
   },
   {
    "kluc": "tra:vlak",
@@ -133,9 +293,25 @@
    "nom": "vlak",
    "akuz": "vlak",
    "rod": "m",
+   "zivotny": false,
+   "vzor": "dub",
    "sorty": [
     "Vozidlo"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "vlak",
+    "sg.2": "vlaku",
+    "sg.3": "vlaku",
+    "sg.4": "vlak",
+    "sg.6": "vlaku",
+    "sg.7": "vlakom",
+    "pl.1": "vlaky",
+    "pl.2": "vlakov",
+    "pl.3": "vlakom",
+    "pl.4": "vlaky",
+    "pl.6": "vlakoch",
+    "pl.7": "vlakmi"
+   }
   },
   {
    "kluc": "tra:cesta",
@@ -143,9 +319,25 @@
    "nom": "cesta",
    "akuz": "cestu",
    "rod": "ž",
+   "zivotny": false,
+   "vzor": "žena",
    "sorty": [
     "Miesto"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "cesta",
+    "sg.2": "cesty",
+    "sg.3": "ceste",
+    "sg.4": "cestu",
+    "sg.6": "ceste",
+    "sg.7": "cestou",
+    "pl.1": "cesty",
+    "pl.2": "ciest",
+    "pl.3": "cestám",
+    "pl.4": "cesty",
+    "pl.6": "cestách",
+    "pl.7": "cestami"
+   }
   },
   {
    "kluc": "med:pacient",
@@ -153,9 +345,25 @@
    "nom": "pacient",
    "akuz": "pacienta",
    "rod": "m",
+   "zivotny": true,
+   "vzor": "chlap",
    "sorty": [
     "Osoba"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "pacient",
+    "sg.2": "pacienta",
+    "sg.3": "pacientovi",
+    "sg.4": "pacienta",
+    "sg.6": "pacientovi",
+    "sg.7": "pacientom",
+    "pl.1": "pacienti",
+    "pl.2": "pacientov",
+    "pl.3": "pacientom",
+    "pl.4": "pacientov",
+    "pl.6": "pacientoch",
+    "pl.7": "pacientmi"
+   }
   },
   {
    "kluc": "med:liek",
@@ -163,9 +371,25 @@
    "nom": "liek",
    "akuz": "liek",
    "rod": "m",
+   "zivotny": false,
+   "vzor": "dub",
    "sorty": [
     "Liek"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "liek",
+    "sg.2": "lieku",
+    "sg.3": "lieku",
+    "sg.4": "liek",
+    "sg.6": "lieku",
+    "sg.7": "liekom",
+    "pl.1": "lieky",
+    "pl.2": "liekov",
+    "pl.3": "liekom",
+    "pl.4": "lieky",
+    "pl.6": "liekoch",
+    "pl.7": "liekmi"
+   }
   },
   {
    "kluc": "med:diagnóza",
@@ -173,9 +397,25 @@
    "nom": "diagnóza",
    "akuz": "diagnózu",
    "rod": "ž",
+   "zivotny": false,
+   "vzor": "žena",
    "sorty": [
     "Dokument"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "diagnóza",
+    "sg.2": "diagnózy",
+    "sg.3": "diagnóze",
+    "sg.4": "diagnózu",
+    "sg.6": "diagnóze",
+    "sg.7": "diagnózou",
+    "pl.1": "diagnózy",
+    "pl.2": "diagnóz",
+    "pl.3": "diagnózam",
+    "pl.4": "diagnózy",
+    "pl.6": "diagnózach",
+    "pl.7": "diagnózami"
+   }
   },
   {
    "kluc": "law:sudca",
@@ -183,9 +423,25 @@
    "nom": "sudca",
    "akuz": "sudcu",
    "rod": "m",
+   "zivotny": true,
+   "vzor": "hrdina",
    "sorty": [
     "Osoba"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "sudca",
+    "sg.2": "sudcu",
+    "sg.3": "sudcovi",
+    "sg.4": "sudcu",
+    "sg.6": "sudcovi",
+    "sg.7": "sudcom",
+    "pl.1": "sudcovia",
+    "pl.2": "sudcov",
+    "pl.3": "sudcom",
+    "pl.4": "sudcov",
+    "pl.6": "sudcoch",
+    "pl.7": "sudcami"
+   }
   },
   {
    "kluc": "law:zmluva",
@@ -193,9 +449,25 @@
    "nom": "zmluva",
    "akuz": "zmluvu",
    "rod": "ž",
+   "zivotny": false,
+   "vzor": "žena",
    "sorty": [
     "Dokument"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "zmluva",
+    "sg.2": "zmluvy",
+    "sg.3": "zmluve",
+    "sg.4": "zmluvu",
+    "sg.6": "zmluve",
+    "sg.7": "zmluvou",
+    "pl.1": "zmluvy",
+    "pl.2": "zmlúv",
+    "pl.3": "zmluvám",
+    "pl.4": "zmluvy",
+    "pl.6": "zmluvách",
+    "pl.7": "zmluvami"
+   }
   },
   {
    "kluc": "law:žaloba",
@@ -203,10 +475,26 @@
    "nom": "žaloba",
    "akuz": "žalobu",
    "rod": "ž",
+   "zivotny": false,
+   "vzor": "žena",
    "sorty": [
     "Dokument",
     "Súťaž"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "žaloba",
+    "sg.2": "žaloby",
+    "sg.3": "žalobe",
+    "sg.4": "žalobu",
+    "sg.6": "žalobe",
+    "sg.7": "žalobou",
+    "pl.1": "žaloby",
+    "pl.2": "žalôb",
+    "pl.3": "žalobám",
+    "pl.4": "žaloby",
+    "pl.6": "žalobách",
+    "pl.7": "žalobami"
+   }
   },
   {
    "kluc": "it:server",
@@ -214,9 +502,25 @@
    "nom": "server",
    "akuz": "server",
    "rod": "m",
+   "zivotny": false,
+   "vzor": "dub",
    "sorty": [
     "Systém"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "server",
+    "sg.2": "servera",
+    "sg.3": "serveru",
+    "sg.4": "server",
+    "sg.6": "serveri",
+    "sg.7": "serverom",
+    "pl.1": "servery",
+    "pl.2": "serverov",
+    "pl.3": "serverom",
+    "pl.4": "servery",
+    "pl.6": "serveroch",
+    "pl.7": "servermi"
+   }
   },
   {
    "kluc": "it:databáza",
@@ -224,9 +528,25 @@
    "nom": "databáza",
    "akuz": "databázu",
    "rod": "ž",
+   "zivotny": false,
+   "vzor": "žena",
    "sorty": [
     "Systém"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "databáza",
+    "sg.2": "databázy",
+    "sg.3": "databáze",
+    "sg.4": "databázu",
+    "sg.6": "databáze",
+    "sg.7": "databázou",
+    "pl.1": "databázy",
+    "pl.2": "databáz",
+    "pl.3": "databázam",
+    "pl.4": "databázy",
+    "pl.6": "databázach",
+    "pl.7": "databázami"
+   }
   },
   {
    "kluc": "it:používateľ",
@@ -234,9 +554,25 @@
    "nom": "používateľ",
    "akuz": "používateľa",
    "rod": "m",
+   "zivotny": true,
+   "vzor": "chlap",
    "sorty": [
     "Osoba"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "používateľ",
+    "sg.2": "používateľa",
+    "sg.3": "používateľovi",
+    "sg.4": "používateľa",
+    "sg.6": "používateľovi",
+    "sg.7": "používateľom",
+    "pl.1": "používatelia",
+    "pl.2": "používateľov",
+    "pl.3": "používateľom",
+    "pl.4": "používateľov",
+    "pl.6": "používateľoch",
+    "pl.7": "používateľmi"
+   }
   },
   {
    "kluc": "gas:kuchár",
@@ -244,9 +580,25 @@
    "nom": "kuchár",
    "akuz": "kuchára",
    "rod": "m",
+   "zivotny": true,
+   "vzor": "chlap",
    "sorty": [
     "Osoba"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "kuchár",
+    "sg.2": "kuchára",
+    "sg.3": "kuchárovi",
+    "sg.4": "kuchára",
+    "sg.6": "kuchárovi",
+    "sg.7": "kuchárom",
+    "pl.1": "kuchári",
+    "pl.2": "kuchárov",
+    "pl.3": "kuchárom",
+    "pl.4": "kuchárov",
+    "pl.6": "kuchároch",
+    "pl.7": "kuchármi"
+   }
   },
   {
    "kluc": "gas:jedlo",
@@ -254,9 +606,25 @@
    "nom": "jedlo",
    "akuz": "jedlo",
    "rod": "s",
+   "zivotny": false,
+   "vzor": "mesto",
    "sorty": [
     "Jedlo"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "jedlo",
+    "sg.2": "jedla",
+    "sg.3": "jedlu",
+    "sg.4": "jedlo",
+    "sg.6": "jedle",
+    "sg.7": "jedlom",
+    "pl.1": "jedlá",
+    "pl.2": "jedál",
+    "pl.3": "jedlám",
+    "pl.4": "jedlá",
+    "pl.6": "jedlách",
+    "pl.7": "jedlami"
+   }
   },
   {
    "kluc": "gas:recept",
@@ -264,9 +632,25 @@
    "nom": "recept",
    "akuz": "recept",
    "rod": "m",
+   "zivotny": false,
+   "vzor": "dub",
    "sorty": [
     "Dokument"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "recept",
+    "sg.2": "receptu",
+    "sg.3": "receptu",
+    "sg.4": "recept",
+    "sg.6": "recepte",
+    "sg.7": "receptom",
+    "pl.1": "recepty",
+    "pl.2": "receptov",
+    "pl.3": "receptom",
+    "pl.4": "recepty",
+    "pl.6": "receptoch",
+    "pl.7": "receptami"
+   }
   },
   {
    "kluc": "spo:hráč",
@@ -274,9 +658,25 @@
    "nom": "hráč",
    "akuz": "hráča",
    "rod": "m",
+   "zivotny": true,
+   "vzor": "chlap",
    "sorty": [
     "Osoba"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "hráč",
+    "sg.2": "hráča",
+    "sg.3": "hráčovi",
+    "sg.4": "hráča",
+    "sg.6": "hráčovi",
+    "sg.7": "hráčom",
+    "pl.1": "hráči",
+    "pl.2": "hráčov",
+    "pl.3": "hráčom",
+    "pl.4": "hráčov",
+    "pl.6": "hráčoch",
+    "pl.7": "hráčmi"
+   }
   },
   {
    "kluc": "spo:zápas",
@@ -284,10 +684,26 @@
    "nom": "zápas",
    "akuz": "zápas",
    "rod": "m",
+   "zivotny": false,
+   "vzor": "dub",
    "sorty": [
     "Udalosť",
     "Súťaž"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "zápas",
+    "sg.2": "zápasu",
+    "sg.3": "zápasu",
+    "sg.4": "zápas",
+    "sg.6": "zápase",
+    "sg.7": "zápasom",
+    "pl.1": "zápasy",
+    "pl.2": "zápasov",
+    "pl.3": "zápasom",
+    "pl.4": "zápasy",
+    "pl.6": "zápasoch",
+    "pl.7": "zápasmi"
+   }
   },
   {
    "kluc": "spo:tím",
@@ -295,9 +711,25 @@
    "nom": "tím",
    "akuz": "tím",
    "rod": "m",
+   "zivotny": false,
+   "vzor": "dub",
    "sorty": [
     "Skupina"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "tím",
+    "sg.2": "tímu",
+    "sg.3": "tímu",
+    "sg.4": "tím",
+    "sg.6": "tíme",
+    "sg.7": "tímom",
+    "pl.1": "tímy",
+    "pl.2": "tímov",
+    "pl.3": "tímom",
+    "pl.4": "tímy",
+    "pl.6": "tímoch",
+    "pl.7": "tímami"
+   }
   },
   {
    "kluc": "nat:strom",
@@ -305,9 +737,25 @@
    "nom": "strom",
    "akuz": "strom",
    "rod": "m",
+   "zivotny": false,
+   "vzor": "dub",
    "sorty": [
     "Rastlina"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "strom",
+    "sg.2": "stromu",
+    "sg.3": "stromu",
+    "sg.4": "strom",
+    "sg.6": "strome",
+    "sg.7": "stromom",
+    "pl.1": "stromy",
+    "pl.2": "stromov",
+    "pl.3": "stromom",
+    "pl.4": "stromy",
+    "pl.6": "stromoch",
+    "pl.7": "stromami"
+   }
   },
   {
    "kluc": "nat:rieka",
@@ -315,9 +763,25 @@
    "nom": "rieka",
    "akuz": "rieku",
    "rod": "ž",
+   "zivotny": false,
+   "vzor": "žena",
    "sorty": [
     "Miesto"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "rieka",
+    "sg.2": "rieky",
+    "sg.3": "rieke",
+    "sg.4": "rieku",
+    "sg.6": "rieke",
+    "sg.7": "riekou",
+    "pl.1": "rieky",
+    "pl.2": "riek",
+    "pl.3": "riekam",
+    "pl.4": "rieky",
+    "pl.6": "riekach",
+    "pl.7": "riekami"
+   }
   },
   {
    "kluc": "nat:vetva",
@@ -325,9 +789,25 @@
    "nom": "vetva",
    "akuz": "vetvu",
    "rod": "ž",
+   "zivotny": false,
+   "vzor": "žena",
    "sorty": [
     "Rastlina"
-   ]
+   ],
+   "tvary": {
+    "sg.1": "vetva",
+    "sg.2": "vetvy",
+    "sg.3": "vetve",
+    "sg.4": "vetvu",
+    "sg.6": "vetve",
+    "sg.7": "vetvou",
+    "pl.1": "vetvy",
+    "pl.2": "vetiev",
+    "pl.3": "vetvám",
+    "pl.4": "vetvy",
+    "pl.6": "vetvách",
+    "pl.7": "vetvami"
+   }
   }
  ],
  "prisudky": [
@@ -344,7 +824,8 @@
     ]
    ],
    "zvratne": false,
-   "doplnok": ""
+   "doplnok": "",
+   "tvar_pl": "sú"
   },
   {
    "kluc": "biz:Zľava",
@@ -359,7 +840,8 @@
     ]
    ],
    "zvratne": false,
-   "doplnok": "zľavu"
+   "doplnok": "zľavu",
+   "tvar_pl": "dostanú"
   },
   {
    "kluc": "biz:Zaplatená",
@@ -374,7 +856,8 @@
     ]
    ],
    "zvratne": false,
-   "doplnok": ""
+   "doplnok": "",
+   "tvar_pl": "sú"
   },
   {
    "kluc": "met:Prší",
@@ -385,7 +868,8 @@
    "arita": 0,
    "argumenty": [],
    "zvratne": false,
-   "doplnok": ""
+   "doplnok": "",
+   "tvar_pl": ""
   },
   {
    "kluc": "met:Mokrá",
@@ -404,7 +888,8 @@
     ]
    ],
    "zvratne": false,
-   "doplnok": ""
+   "doplnok": "",
+   "tvar_pl": "sú"
   },
   {
    "kluc": "met:KlesáTeplota",
@@ -415,7 +900,8 @@
    "arita": 0,
    "argumenty": [],
    "zvratne": false,
-   "doplnok": ""
+   "doplnok": "",
+   "tvar_pl": ""
   },
   {
    "kluc": "edu:Učí",
@@ -433,7 +919,8 @@
     ]
    ],
    "zvratne": false,
-   "doplnok": ""
+   "doplnok": "",
+   "tvar_pl": "učia"
   },
   {
    "kluc": "edu:Hodnotený",
@@ -449,7 +936,8 @@
     ]
    ],
    "zvratne": false,
-   "doplnok": ""
+   "doplnok": "",
+   "tvar_pl": "sú"
   },
   {
    "kluc": "edu:Pripravený",
@@ -469,7 +957,8 @@
     ]
    ],
    "zvratne": false,
-   "doplnok": ""
+   "doplnok": "",
+   "tvar_pl": "sú"
   },
   {
    "kluc": "tra:Stojí",
@@ -486,7 +975,8 @@
     ]
    ],
    "zvratne": false,
-   "doplnok": ""
+   "doplnok": "",
+   "tvar_pl": "stoja"
   },
   {
    "kluc": "tra:Preplnená",
@@ -503,7 +993,8 @@
     ]
    ],
    "zvratne": false,
-   "doplnok": ""
+   "doplnok": "",
+   "tvar_pl": "sú"
   },
   {
    "kluc": "tra:Zlomí",
@@ -518,7 +1009,8 @@
     ]
    ],
    "zvratne": true,
-   "doplnok": ""
+   "doplnok": "",
+   "tvar_pl": "zlomia"
   },
   {
    "kluc": "med:Berie",
@@ -536,7 +1028,8 @@
     ]
    ],
    "zvratne": false,
-   "doplnok": ""
+   "doplnok": "",
+   "tvar_pl": "berú"
   },
   {
    "kluc": "med:Alergický",
@@ -555,7 +1048,8 @@
     ]
    ],
    "zvratne": false,
-   "doplnok": "na"
+   "doplnok": "na",
+   "tvar_pl": "sú"
   },
   {
    "kluc": "med:Diagnostikovaný",
@@ -570,7 +1064,8 @@
     ]
    ],
    "zvratne": false,
-   "doplnok": ""
+   "doplnok": "",
+   "tvar_pl": "sú"
   },
   {
    "kluc": "law:Podpíše",
@@ -588,7 +1083,8 @@
     ]
    ],
    "zvratne": false,
-   "doplnok": ""
+   "doplnok": "",
+   "tvar_pl": "podpíšu"
   },
   {
    "kluc": "law:Platná",
@@ -603,7 +1099,8 @@
     ]
    ],
    "zvratne": false,
-   "doplnok": ""
+   "doplnok": "",
+   "tvar_pl": "sú"
   },
   {
    "kluc": "law:Zamietne",
@@ -621,7 +1118,8 @@
     ]
    ],
    "zvratne": false,
-   "doplnok": ""
+   "doplnok": "",
+   "tvar_pl": "zamietnu"
   },
   {
    "kluc": "it:Beží",
@@ -638,7 +1136,8 @@
     ]
    ],
    "zvratne": false,
-   "doplnok": ""
+   "doplnok": "",
+   "tvar_pl": "bežia"
   },
   {
    "kluc": "it:Dostupná",
@@ -656,7 +1155,8 @@
     ]
    ],
    "zvratne": false,
-   "doplnok": ""
+   "doplnok": "",
+   "tvar_pl": "sú"
   },
   {
    "kluc": "it:Odpovie",
@@ -672,7 +1172,8 @@
     ]
    ],
    "zvratne": false,
-   "doplnok": ""
+   "doplnok": "",
+   "tvar_pl": "odpovedia"
   },
   {
    "kluc": "gas:Pripraví",
@@ -693,7 +1194,8 @@
     ]
    ],
    "zvratne": false,
-   "doplnok": ""
+   "doplnok": "",
+   "tvar_pl": "pripravia"
   },
   {
    "kluc": "gas:Pikantné",
@@ -708,7 +1210,8 @@
     ]
    ],
    "zvratne": false,
-   "doplnok": ""
+   "doplnok": "",
+   "tvar_pl": "sú"
   },
   {
    "kluc": "gas:Obsahuje",
@@ -730,7 +1233,8 @@
     ]
    ],
    "zvratne": false,
-   "doplnok": ""
+   "doplnok": "",
+   "tvar_pl": "obsahujú"
   },
   {
    "kluc": "spo:Vyhrá",
@@ -749,7 +1253,8 @@
     ]
    ],
    "zvratne": false,
-   "doplnok": ""
+   "doplnok": "",
+   "tvar_pl": "vyhrajú"
   },
   {
    "kluc": "spo:Unavený",
@@ -765,7 +1270,8 @@
     ]
    ],
    "zvratne": false,
-   "doplnok": ""
+   "doplnok": "",
+   "tvar_pl": "sú"
   },
   {
    "kluc": "spo:Skóruje",
@@ -781,7 +1287,8 @@
     ]
    ],
    "zvratne": false,
-   "doplnok": ""
+   "doplnok": "",
+   "tvar_pl": "skórujú"
   },
   {
    "kluc": "nat:Rastie",
@@ -796,7 +1303,8 @@
     ]
    ],
    "zvratne": false,
-   "doplnok": ""
+   "doplnok": "",
+   "tvar_pl": "rastú"
   },
   {
    "kluc": "nat:Vysychá",
@@ -812,7 +1320,8 @@
     ]
    ],
    "zvratne": false,
-   "doplnok": ""
+   "doplnok": "",
+   "tvar_pl": "vysychajú"
   },
   {
    "kluc": "nat:Ohne",
@@ -827,7 +1336,8 @@
     ]
    ],
    "zvratne": true,
-   "doplnok": ""
+   "doplnok": "",
+   "tvar_pl": "ohnú"
   }
  ]
 }

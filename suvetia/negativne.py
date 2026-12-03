@@ -13,7 +13,7 @@ from .sablony import klauza_sk, velke
 from . import logika as L
 
 AISP_KODY = ("⊘-arity", "⊘-sort", "⊘-lex", "⊘-impl", "⊘-neg", "⊘-exh", "⊘-disj", "⊘-map")
-SK_KODY = ("⊘-zhoda", "⊘-sort", "⊘-lex", "⊘-arity")
+SK_KODY = ("⊘-zhoda", "⊘-sort", "⊘-lex", "⊘-arity", "⊘-pad", "⊘-cislo")
 NEZNAME = ["kocúr", "drak", "bicykel", "hrad", "počítač", "telefón"]
 
 
@@ -171,7 +171,45 @@ def s_arity(rec, rnd):
     return None
 
 
-SK_MUT = {"⊘-zhoda": s_zhoda, "⊘-sort": s_sort, "⊘-lex": s_lex, "⊘-arity": s_arity}
+def _vsetky_citania(tvar):
+    return [(c, k) for p in PODMETY for (c, k), v in p.tvary.items() if v == tvar]
+
+
+def s_pad(rec, rnd):
+    """Predmet v zlom páde: 'sudca podpíše zmluve' (3./6. pád namiesto 4.)."""
+    for pred, args, kladna in rec["klauzy"]:
+        r = PRISUDOK[pred]
+        if r.arita != 2 or r.druh not in ("sloveso", "adj"):
+            continue
+        for ak in (True, False):
+            cela = klauza_sk((pred, tuple(args), kladna), ak)
+            if cela not in rec["sk"]:
+                continue
+            obj = next(p for p in PODMETY if p.kluc == args[1])
+            zle = sorted({v for (c, k), v in obj.tvary.items()
+                          if c == "sg" and k != 4 and all(kk != 4 for _, kk in _vsetky_citania(v))})
+            if not zle:
+                return None
+            nova = cela.rsplit(" ", 1)[0] + " " + rnd.choice(zle)
+            return rec["sk"].replace(cela, nova, 1)
+    return None
+
+
+def s_cislo(rec, rnd):
+    """Podmet v množnom čísle so slovesom v jednotnom: 'sudcovia podpíše zmluvu'."""
+    for pred, args, kladna in rec["klauzy"]:
+        if not args:
+            continue
+        p = next(x for x in PODMETY if x.kluc == args[0])
+        if re.search(rf"\b{p.nom}\b", rec["sk"], flags=re.I):
+            pl = p.tvary[("pl", 1)]
+            return re.sub(rf"\b{p.nom}\b", lambda m: pl[0].upper() + pl[1:] if m.group(0)[0].isupper() else pl,
+                          rec["sk"], count=1, flags=re.I)
+    return None
+
+
+SK_MUT = {"⊘-zhoda": s_zhoda, "⊘-sort": s_sort, "⊘-lex": s_lex, "⊘-arity": s_arity,
+          "⊘-pad": s_pad, "⊘-cislo": s_cislo}
 
 
 def generuj(zdroj, na_kod, seed=7):

@@ -1,5 +1,5 @@
 {
- "trvanie_s": 48.4,
+ "trvanie_s": 38.2,
  "pozitivne": {
   "vety": 1000000,
   "f2_ok": 1000000,
@@ -27,7 +27,9 @@
   "aisp ⊘-neg → ⊘-neg": 10000,
   "aisp ⊘-sort → ⊘-sort": 10000,
   "sk ⊘-arity → ⊘-arity": 10000,
+  "sk ⊘-cislo → ⊘-cislo": 10000,
   "sk ⊘-lex → ⊘-lex": 10000,
+  "sk ⊘-pad → ⊘-pad": 10000,
   "sk ⊘-sort → ⊘-sort": 10000,
   "sk ⊘-zhoda → ⊘-zhoda": 10000
  },
