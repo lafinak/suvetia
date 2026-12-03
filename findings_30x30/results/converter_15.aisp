@@ -1,0 +1,5 @@
+If the patient takes the medicine∧is allergic→the medicine, the diagnosis is uncertain.
+
+# Tier: minimal
+# Unmapped: patient, takes, medicine, allergic, diagnosis, uncertain
+# Confidence: 5.3%

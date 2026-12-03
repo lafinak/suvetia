@@ -1,0 +1,5 @@
+If the train stops∧the car stops, the road is congested.
+
+# Tier: minimal
+# Unmapped: train, stops, car, road, congested
+# Confidence: 5.0%

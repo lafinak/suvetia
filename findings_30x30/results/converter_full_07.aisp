@@ -1,0 +1,27 @@
+𝔸5.1.data@2026-12-03
+γ≔data.definitions
+ρ≔⟨data,types,rules⟩
+
+⟦Ω:Meta⟧{
+  domain≜data
+  version≜1.0.0
+  ∀D∈AISP:Ambig(D)<0.02
+}
+
+⟦Σ:Types⟧{
+  T≜⟨value:Any⟩
+}
+
+⟦Γ:Rules⟧{
+  ∀x:T:⊤
+}
+
+⟦Λ:Funcs⟧{
+  If the server runs, the database is available.
+}
+
+⟦Ε⟧⟨δ≜0.82;φ≜100;τ≜◊⁺⁺;⊢valid;∎⟩
+
+# Tier: full
+# Unmapped: server, runs, database, available
+# Confidence: 0.0%

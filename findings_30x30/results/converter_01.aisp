@@ -1,0 +1,5 @@
+If the customer is VIP, the customer≔a 30% discount.
+
+# Tier: minimal
+# Unmapped: customer, vip, discount
+# Confidence: 7.0%

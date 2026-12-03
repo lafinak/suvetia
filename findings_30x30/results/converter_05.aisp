@@ -1,0 +1,5 @@
+If the patient takes the medicine, the medicine is allergic.
+
+# Tier: minimal
+# Unmapped: patient, takes, medicine, allergic
+# Confidence: 0.0%

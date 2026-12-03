@@ -1,0 +1,24 @@
+𝔸5.1.law-contract@2026-12-03
+γ≔law.contract
+ρ≔⟨law⟩
+
+⟦Ω:Meta⟧{
+  domain≜law.contract
+  ∀D∈AISP:Ambig(D)<0.02
+}
+
+⟦Σ:Types⟧{
+  Sudca≜𝕊; Zmluva≜𝕊
+  Podpíše:Sudca×Zmluva→𝔹; Platná:Zmluva→𝔹
+}
+
+⟦Γ:Rules⟧{
+  ∀s∈Sudca,∀z∈Zmluva:Podpíše(s,z)⇒Platná(z)
+  ∀s∈Sudca,∀z∈Zmluva:¬Podpíše(s,z)⇒¬Platná(z)
+}
+
+⟦Λ:Funcs⟧{
+  platnosť≜λ(s,z).Podpíše(s,z)
+}
+
+⟦Ε⟧⟨δ≜0.80;φ≜100;τ≜◊⁺⁺;⊢valid;∎⟩

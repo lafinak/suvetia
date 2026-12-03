@@ -1,0 +1,5 @@
+If the server runs, the database responds; if the server does ¬ run, the database does ¬ respond.
+
+# Tier: minimal
+# Unmapped: server, runs, database, responds, does, run, respond
+# Confidence: 5.9%

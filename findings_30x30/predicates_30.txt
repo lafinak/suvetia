@@ -1,0 +1,30 @@
+biz:je VIP	VIP/1
+biz:dostane zľavu	Zľava/2
+biz:je zaplatená	Zaplatená/1
+met:prší	Prší/0
+met:je mokrá	Mokrá/1
+met:klesá teplota	KlesáTeplota/0
+edu:učí	Učí/2
+edu:je hodnotený	Hodnotený/1
+edu:je pripravený	Pripravený/1
+tra:stojí	Stojí/1
+tra:je preplnený	Preplnená/1
+tra:sa zlomí	Zlomí/1
+med:berie	Berie/2
+med:je alergický	Alergický/2
+med:je diagnostikovaný	Diagnostikovaný/2
+law:podpíše	Podpíše/2
+law:je platná	Platná/1
+law:zamietne	Zamietne/2
+it:beží	Beží/1
+it:je dostupný	Dostupná/1
+it:odpovie	Odpovie/2
+gas:pripraví	Pripraví/2
+gas:je pikantné	Pikantné/1
+gas:obsahuje	Obsahuje/2
+spo:vyhrá	Vyhrá/2
+spo:je unavený	Unavený/1
+spo:skóruje	Skóruje/2
+nat:raste	Rastie/1
+nat:vysychá	Vysychá/1
+nat:sa ohne	Ohne/1

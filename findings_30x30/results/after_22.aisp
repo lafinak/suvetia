@@ -1,0 +1,26 @@
+𝔸5.1.biz-discount@2026-12-03
+γ≔biz.pricing
+ρ≔⟨biz⟩
+
+⟦Ω:Meta⟧{
+  domain≜biz.pricing
+  ∀D∈AISP:Ambig(D)<0.02
+}
+
+⟦Σ:Types⟧{
+  Zákazník≜𝕊; Zľava≜ℕ
+  VIP:Zákazník→𝔹; Normálny:Zákazník→𝔹
+}
+
+⟦Γ:Rules⟧{
+  ∀x∈Zákazník:VIP(x)⇒zľava(x)≡30
+  ∀x∈Zákazník:Normálny(x)∧¬VIP(x)⇒zľava(x)≡10
+  ∀x∈Zákazník:¬VIP(x)∧¬Normálny(x)⇒zľava(x)≡0
+  ;; disjoint: vetvy sa vylučujú; exhaustive: VIP∨(Norm∧¬VIP)∨(¬VIP∧¬Norm)≡⊤
+}
+
+⟦Λ:Funcs⟧{
+  zľava≜λx.VIP(x)?30:(Normálny(x)?10:0)
+}
+
+⟦Ε⟧⟨δ≜0.80;φ≜100;τ≜◊⁺⁺;⊢valid;∎⟩

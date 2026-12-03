@@ -1,0 +1,27 @@
+𝔸5.1.auth@2026-12-03
+γ≔auth.definitions
+ρ≔⟨auth,types,rules⟩
+
+⟦Ω:Meta⟧{
+  domain≜auth
+  version≜1.0.0
+  ∀D∈AISP:Ambig(D)<0.02
+}
+
+⟦Σ:Types⟧{
+  User≜⟨id:ℕ,name:𝕊⟩
+}
+
+⟦Γ:Rules⟧{
+  ∀x:T:⊤
+}
+
+⟦Λ:Funcs⟧{
+  If the server runs∧the database responds, the user is satisfied.
+}
+
+⟦Ε⟧⟨δ≜0.82;φ≜100;τ≜◊⁺⁺;⊢valid;∎⟩
+
+# Tier: full
+# Unmapped: server, runs, database, responds, user, satisfied
+# Confidence: 4.4%

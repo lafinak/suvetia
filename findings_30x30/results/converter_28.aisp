@@ -1,0 +1,12 @@
+𝔸5.1.domain@2026-12-03
+γ≔domain
+
+⟦Λ:Funcs⟧{
+  If the cook prepares the meal, the meal is spicy; if the cook does ¬ prepare it, the meal is ¬ spicy.
+}
+
+⟦Ε⟧⟨δ≜0.70;τ≜◊⁺⟩
+
+# Tier: standard
+# Unmapped: cook, prepares, meal, spicy, does, prepare
+# Confidence: 5.7%

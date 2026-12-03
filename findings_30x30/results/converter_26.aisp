@@ -1,0 +1,12 @@
+𝔸5.1.domain@2026-12-03
+γ≔domain
+
+⟦Λ:Funcs⟧{
+  If the judge signs the contract, the contract is ⊤; if the judge does ¬ sign, the contract is ¬ ⊤.
+}
+
+⟦Ε⟧⟨δ≜0.70;τ≜◊⁺⟩
+
+# Tier: standard
+# Unmapped: judge, signs, contract, does, sign
+# Confidence: 14.5%

@@ -1,0 +1,24 @@
+𝔸5.1.gas-spicy@2026-12-03
+γ≔gas.kitchen
+ρ≔⟨gas⟩
+
+⟦Ω:Meta⟧{
+  domain≜gas.kitchen
+  ∀D∈AISP:Ambig(D)<0.02
+}
+
+⟦Σ:Types⟧{
+  Kuchár≜𝕊; Jedlo≜𝕊
+  Pripraví:Kuchár×Jedlo→𝔹; Pikantné:Jedlo→𝔹
+}
+
+⟦Γ:Rules⟧{
+  ∀k∈Kuchár,∀j∈Jedlo:Pripraví(k,j)⇒Pikantné(j)
+  ∀k∈Kuchár,∀j∈Jedlo:¬Pripraví(k,j)⇒Pikantné(j)
+}
+
+⟦Λ:Funcs⟧{
+  pikantnosť≜λ(k,j).⊤
+}
+
+⟦Ε⟧⟨δ≜0.80;φ≜100;τ≜◊⁺⁺;⊢valid;∎⟩

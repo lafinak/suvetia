@@ -1,0 +1,5 @@
+If the customer≔a discount∧the invoice is paid, the order is ⊤.
+
+# Tier: minimal
+# Unmapped: customer, discount, invoice, paid, order
+# Confidence: 15.8%

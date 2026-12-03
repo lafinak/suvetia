@@ -1,0 +1,27 @@
+𝔸5.1.domain@2026-12-03
+γ≔domain.definitions
+ρ≔⟨domain,types,rules⟩
+
+⟦Ω:Meta⟧{
+  domain≜domain
+  version≜1.0.0
+  ∀D∈AISP:Ambig(D)<0.02
+}
+
+⟦Σ:Types⟧{
+  T≜⟨value:Any⟩
+}
+
+⟦Γ:Rules⟧{
+  ∀x:T:⊤
+}
+
+⟦Λ:Funcs⟧{
+  If the player scores, the team wins; if the player does ¬ score, the team does ¬ win.
+}
+
+⟦Ε⟧⟨δ≜0.82;φ≜100;τ≜◊⁺⁺;⊢valid;∎⟩
+
+# Tier: full
+# Unmapped: player, scores, team, wins, does, score, win
+# Confidence: 6.7%

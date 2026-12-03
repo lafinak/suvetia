@@ -1,0 +1,27 @@
+𝔸5.1.domain@2026-12-03
+γ≔domain.definitions
+ρ≔⟨domain,types,rules⟩
+
+⟦Ω:Meta⟧{
+  domain≜domain
+  version≜1.0.0
+  ∀D∈AISP:Ambig(D)<0.02
+}
+
+⟦Σ:Types⟧{
+  ℕ≜natural_numbers
+}
+
+⟦Γ:Rules⟧{
+  ∀x:T:valid(x)⇒accept(x)
+}
+
+⟦Λ:Funcs⟧{
+  If the customer≔a discount∧the invoice is paid, the order is ⊤.
+}
+
+⟦Ε⟧⟨δ≜0.82;φ≜100;τ≜◊⁺⁺;⊢valid;∎⟩
+
+# Tier: full
+# Unmapped: customer, discount, invoice, paid, order
+# Confidence: 15.8%

@@ -1,0 +1,24 @@
+𝔸5.1.nat-river@2026-12-03
+γ≔nat.ecosystem
+ρ≔⟨nat⟩
+
+⟦Ω:Meta⟧{
+  domain≜nat.ecosystem
+  ∀D∈AISP:Ambig(D)<0.02
+}
+
+⟦Σ:Types⟧{
+  Strom≜𝕊; Rieka≜𝕊
+  Rastie:Strom→𝔹; Vysychá:Rieka→𝔹
+}
+
+⟦Γ:Rules⟧{
+  ∀s∈Strom,∀r∈Rieka:Rastie(s)⇒Vysychá(r)
+  ∀s∈Strom,∀r∈Rieka:¬Rastie(s)⇒¬Vysychá(r)
+}
+
+⟦Λ:Funcs⟧{
+  sucho≜λ(s,r).Rastie(s)
+}
+
+⟦Ε⟧⟨δ≜0.80;φ≜100;τ≜◊⁺⁺;⊢valid;∎⟩

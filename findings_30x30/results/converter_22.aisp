@@ -1,0 +1,5 @@
+If the customer is VIP, the customer≔30%; if the customer is regular, 10%;∨0%.
+
+# Tier: minimal
+# Unmapped: customer, vip, regular
+# Confidence: 14.0%

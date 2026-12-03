@@ -22,6 +22,7 @@ Výsledky merania: **[VYSLEDKY.md](VYSLEDKY.md)** · Ukážky viet: **[UKAZKY.md
 | `rust_validator/` | hromadná validácia oficiálnym Rust crate [`aisp`](https://crates.io/crates/aisp) |
 | `referencne/sentences_30.json` | 30 ručne písaných viet z prvého testu (aisp-open-core) |
 | `vysledky/overenie.json` | úplné výsledky overenia |
+| `findings_30x30/` | prvý test oficiálnych nástrojov `aisp-converter` a `aisp-validator` ([FINDINGS.md](findings_30x30/FINDINGS.md)) |
 
 ## Rýchly štart (bez inštalácie, stačí Python 3.10+)
 

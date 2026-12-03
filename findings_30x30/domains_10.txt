@@ -1,0 +1,10 @@
+biz:	business
+met:	meteorológia
+edu:	vzdelávanie
+tra:	doprava
+med:	medicína
+law:	právo
+it:	IT
+gas:	gastronómia
+spo:	šport
+nat:	príroda

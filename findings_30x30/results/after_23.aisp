@@ -1,0 +1,24 @@
+𝔸5.1.edu-grading@2026-12-03
+γ≔edu.school
+ρ≔⟨edu⟩
+
+⟦Ω:Meta⟧{
+  domain≜edu.school
+  ∀D∈AISP:Ambig(D)<0.02
+}
+
+⟦Σ:Types⟧{
+  Učiteľ≜𝕊; Študent≜𝕊
+  Učí:Učiteľ×Študent→𝔹; Hodnotený:Študent→𝔹
+}
+
+⟦Γ:Rules⟧{
+  ∀u∈Učiteľ,∀š∈Študent:Učí(u,š)⇒Hodnotený(š)
+  ∀u∈Učiteľ,∀š∈Študent:¬Učí(u,š)⇒¬Hodnotený(š)
+}
+
+⟦Λ:Funcs⟧{
+  hodnotenie≜λ(u,š).Učí(u,š)
+}
+
+⟦Ε⟧⟨δ≜0.80;φ≜100;τ≜◊⁺⁺;⊢valid;∎⟩

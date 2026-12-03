@@ -1,0 +1,24 @@
+### before_23.aisp
+✓ VALID
+  Tier: ◊⁺ Gold
+  Semantic (δ): 0.730
+  Pure (ρ):     0.840
+  Ambiguity:    0.010
+  Mode:         js
+
+### after_23.aisp
+✓ VALID
+  Tier: ◊⁺⁺ Platinum
+  Semantic (δ): 1.000
+  Pure (ρ):     2.714
+  Ambiguity:    0.010
+  Mode:         js
+
+### broken_23.aisp
+✓ VALID
+  Tier: ◊⁺⁺ Platinum
+  Semantic (δ): 1.000
+  Pure (ρ):     2.667
+  Ambiguity:    0.010
+  Mode:         js
+

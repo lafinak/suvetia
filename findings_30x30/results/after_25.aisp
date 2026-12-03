@@ -1,0 +1,24 @@
+𝔸5.1.med-treatment@2026-12-03
+γ≔med.treatment
+ρ≔⟨med⟩
+
+⟦Ω:Meta⟧{
+  domain≜med.treatment
+  ∀D∈AISP:Ambig(D)<0.02
+}
+
+⟦Σ:Types⟧{
+  Pacient≜𝕊; Liek≜𝕊
+  Berie:Pacient×Liek→𝔹; Liečený:Pacient→𝔹
+}
+
+⟦Γ:Rules⟧{
+  ∀p∈Pacient,∀l∈Liek:Berie(p,l)⇒Liečený(p)
+  ∀p∈Pacient,∀l∈Liek:¬Berie(p,l)⇒¬Liečený(p)
+}
+
+⟦Λ:Funcs⟧{
+  liečba≜λ(p,l).Berie(p,l)
+}
+
+⟦Ε⟧⟨δ≜0.80;φ≜100;τ≜◊⁺⁺;⊢valid;∎⟩

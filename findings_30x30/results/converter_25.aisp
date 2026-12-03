@@ -1,0 +1,12 @@
+𝔸5.1.domain@2026-12-03
+γ≔domain
+
+⟦Λ:Funcs⟧{
+  If the patient takes the medicine, the patient is treated; if the patient does ¬ take it, the patient is ¬ treated.
+}
+
+⟦Ε⟧⟨δ≜0.70;τ≜◊⁺⟩
+
+# Tier: standard
+# Unmapped: patient, takes, medicine, treated, does, take
+# Confidence: 5.0%

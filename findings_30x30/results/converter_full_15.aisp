@@ -1,0 +1,27 @@
+𝔸5.1.domain@2026-12-03
+γ≔domain.definitions
+ρ≔⟨domain,types,rules⟩
+
+⟦Ω:Meta⟧{
+  domain≜domain
+  version≜1.0.0
+  ∀D∈AISP:Ambig(D)<0.02
+}
+
+⟦Σ:Types⟧{
+  T≜⟨value:Any⟩
+}
+
+⟦Γ:Rules⟧{
+  ∀x∈S:P(x)
+}
+
+⟦Λ:Funcs⟧{
+  If the patient takes the medicine∧is allergic→the medicine, the diagnosis is uncertain.
+}
+
+⟦Ε⟧⟨δ≜0.82;φ≜100;τ≜◊⁺⁺;⊢valid;∎⟩
+
+# Tier: full
+# Unmapped: patient, takes, medicine, allergic, diagnosis, uncertain
+# Confidence: 5.3%

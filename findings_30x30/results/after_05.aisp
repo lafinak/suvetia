@@ -1,0 +1,27 @@
+𝔸5.1.med-allergy@2026-12-03
+γ≔med.pharmacy
+ρ≔⟨med⟩
+
+⟦Ω:Meta⟧{
+  domain≜med.pharmacy
+  ∀D∈AISP:Ambig(D)<0.02
+}
+
+⟦Σ:Types⟧{
+  Pacient≜𝕊; Liek≜𝕊
+  Berie:Pacient×Liek→𝔹; Alergický:Pacient×Liek→𝔹
+}
+
+⟦Γ:Rules⟧{
+  ∀p∈Pacient,∀l∈Liek:Berie(p,l)⇒Alergický(p,l)
+}
+
+⟦Λ:Funcs⟧{
+  alergia≜λ(p,l).Berie(p,l)
+}
+
+⟦Χ:Errors⟧{
+  Alergický(l)⇒ε_arity  ;; zdrojová veta 'liek je alergický' má 1 argument, Alergický/2 vyžaduje 2
+}
+
+⟦Ε⟧⟨δ≜0.80;φ≜100;τ≜◊⁺⁺;⊢valid;∎⟩
