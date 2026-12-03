@@ -1,0 +1,8 @@
+[package]
+name = "aisp-hromadne"
+version = "0.1.0"
+edition = "2021"
+description = "Hromadná validácia AISP dokumentov oficiálnym crate `aisp` (stdin, dokumenty oddelené znakom NUL)"
+
+[dependencies]
+aisp = "0.1.0"

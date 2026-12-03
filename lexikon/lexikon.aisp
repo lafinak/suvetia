@@ -1,0 +1,65 @@
+𝔸5.1.lexikon@2026-12-03
+γ≔lex.suvetia
+ρ≔⟨lexikon,typy,predikaty⟩
+
+⟦Ω:Meta⟧{
+  domain≜lex
+  lex_version≜0.1.0
+  ∀p∈Predikáty:arita(p)≡|argumenty(p)|
+  ∀D∈AISP:Ambig(D)<0.02
+}
+
+⟦Σ:Types⟧{
+  Osoba≜{biz:zákazník,edu:učiteľ,edu:študent,med:pacient,law:sudca,it:používateľ,gas:kuchár,spo:hráč}
+  Dokument≜{biz:objednávka,biz:faktúra,med:diagnóza,law:zmluva,law:žaloba,gas:recept}
+  Počasie≜{met:dážď,met:sneh,met:vietor}
+  Vozidlo≜{tra:auto,tra:vlak}
+  Miesto≜{tra:cesta,nat:rieka}
+  Liek≜{med:liek}
+  Systém≜{it:server,it:databáza}
+  Jedlo≜{gas:jedlo}
+  Udalosť≜{edu:skúška,spo:zápas}
+  Skupina≜{spo:tím}
+  Rastlina≜{nat:strom,nat:vetva}
+  Súťaž≜{law:žaloba,spo:zápas}
+  biz:VIP:Osoba→𝔹
+  biz:Zľava:Osoba→𝔹
+  biz:Zaplatená:Dokument→𝔹
+  met:Prší:𝔹
+  met:Mokrá:(Miesto∪Vozidlo∪Rastlina∪Počasie∪Osoba)→𝔹
+  met:KlesáTeplota:𝔹
+  edu:Učí:Osoba×Osoba→𝔹
+  edu:Hodnotený:(Osoba∪Udalosť)→𝔹
+  edu:Pripravený:(Osoba∪Jedlo∪Udalosť∪Systém∪Vozidlo∪Skupina)→𝔹
+  tra:Stojí:(Vozidlo∪Osoba∪Systém)→𝔹
+  tra:Preplnená:(Miesto∪Vozidlo∪Systém)→𝔹
+  tra:Zlomí:Rastlina→𝔹
+  med:Berie:Osoba×Liek→𝔹
+  med:Alergický:Osoba×(Liek∪Jedlo)→𝔹
+  med:Diagnostikovaný:Osoba→𝔹
+  law:Podpíše:Osoba×Dokument→𝔹
+  law:Platná:Dokument→𝔹
+  law:Zamietne:Osoba×Dokument→𝔹
+  it:Beží:(Systém∪Vozidlo∪Osoba)→𝔹
+  it:Dostupná:(Systém∪Osoba∪Liek∪Jedlo)→𝔹
+  it:Odpovie:(Systém∪Osoba)→𝔹
+  gas:Pripraví:Osoba×(Jedlo∪Udalosť∪Dokument∪Liek)→𝔹
+  gas:Pikantné:Jedlo→𝔹
+  gas:Obsahuje:(Jedlo∪Dokument∪Systém)×(Liek∪Jedlo∪Dokument)→𝔹
+  spo:Vyhrá:(Osoba∪Skupina)×Súťaž→𝔹
+  spo:Unavený:(Osoba∪Skupina)→𝔹
+  spo:Skóruje:(Osoba∪Skupina)→𝔹
+  nat:Rastie:Rastlina→𝔹
+  nat:Vysychá:(Miesto∪Rastlina)→𝔹
+  nat:Ohne:Rastlina→𝔹
+}
+
+⟦Γ:Rules⟧{
+  ∀p∈Predikáty,∀i∈1..arita(p):arg(p,i)∈sorta(p,i)
+}
+
+⟦Λ:Funcs⟧{
+  arita≜λp.|argumenty(p)|
+}
+
+⟦Ε⟧⟨δ≜0.80;φ≜100;τ≜◊⁺⁺;⊢valid;∎⟩

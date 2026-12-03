@@ -1,0 +1,833 @@
+{
+ "verzia": "0.1.0",
+ "domeny": {
+  "biz": "business",
+  "met": "meteorológia",
+  "edu": "vzdelávanie",
+  "tra": "doprava",
+  "med": "medicína",
+  "law": "právo",
+  "it": "IT",
+  "gas": "gastronómia",
+  "spo": "šport",
+  "nat": "príroda"
+ },
+ "sorty": [
+  "Osoba",
+  "Dokument",
+  "Počasie",
+  "Vozidlo",
+  "Miesto",
+  "Liek",
+  "Systém",
+  "Jedlo",
+  "Udalosť",
+  "Skupina",
+  "Rastlina",
+  "Súťaž"
+ ],
+ "podmety": [
+  {
+   "kluc": "biz:zákazník",
+   "domena": "biz",
+   "nom": "zákazník",
+   "akuz": "zákazníka",
+   "rod": "m",
+   "sorty": [
+    "Osoba"
+   ]
+  },
+  {
+   "kluc": "biz:objednávka",
+   "domena": "biz",
+   "nom": "objednávka",
+   "akuz": "objednávku",
+   "rod": "ž",
+   "sorty": [
+    "Dokument"
+   ]
+  },
+  {
+   "kluc": "biz:faktúra",
+   "domena": "biz",
+   "nom": "faktúra",
+   "akuz": "faktúru",
+   "rod": "ž",
+   "sorty": [
+    "Dokument"
+   ]
+  },
+  {
+   "kluc": "met:dážď",
+   "domena": "met",
+   "nom": "dážď",
+   "akuz": "dážď",
+   "rod": "m",
+   "sorty": [
+    "Počasie"
+   ]
+  },
+  {
+   "kluc": "met:sneh",
+   "domena": "met",
+   "nom": "sneh",
+   "akuz": "sneh",
+   "rod": "m",
+   "sorty": [
+    "Počasie"
+   ]
+  },
+  {
+   "kluc": "met:vietor",
+   "domena": "met",
+   "nom": "vietor",
+   "akuz": "vietor",
+   "rod": "m",
+   "sorty": [
+    "Počasie"
+   ]
+  },
+  {
+   "kluc": "edu:učiteľ",
+   "domena": "edu",
+   "nom": "učiteľ",
+   "akuz": "učiteľa",
+   "rod": "m",
+   "sorty": [
+    "Osoba"
+   ]
+  },
+  {
+   "kluc": "edu:študent",
+   "domena": "edu",
+   "nom": "študent",
+   "akuz": "študenta",
+   "rod": "m",
+   "sorty": [
+    "Osoba"
+   ]
+  },
+  {
+   "kluc": "edu:skúška",
+   "domena": "edu",
+   "nom": "skúška",
+   "akuz": "skúšku",
+   "rod": "ž",
+   "sorty": [
+    "Udalosť"
+   ]
+  },
+  {
+   "kluc": "tra:auto",
+   "domena": "tra",
+   "nom": "auto",
+   "akuz": "auto",
+   "rod": "s",
+   "sorty": [
+    "Vozidlo"
+   ]
+  },
+  {
+   "kluc": "tra:vlak",
+   "domena": "tra",
+   "nom": "vlak",
+   "akuz": "vlak",
+   "rod": "m",
+   "sorty": [
+    "Vozidlo"
+   ]
+  },
+  {
+   "kluc": "tra:cesta",
+   "domena": "tra",
+   "nom": "cesta",
+   "akuz": "cestu",
+   "rod": "ž",
+   "sorty": [
+    "Miesto"
+   ]
+  },
+  {
+   "kluc": "med:pacient",
+   "domena": "med",
+   "nom": "pacient",
+   "akuz": "pacienta",
+   "rod": "m",
+   "sorty": [
+    "Osoba"
+   ]
+  },
+  {
+   "kluc": "med:liek",
+   "domena": "med",
+   "nom": "liek",
+   "akuz": "liek",
+   "rod": "m",
+   "sorty": [
+    "Liek"
+   ]
+  },
+  {
+   "kluc": "med:diagnóza",
+   "domena": "med",
+   "nom": "diagnóza",
+   "akuz": "diagnózu",
+   "rod": "ž",
+   "sorty": [
+    "Dokument"
+   ]
+  },
+  {
+   "kluc": "law:sudca",
+   "domena": "law",
+   "nom": "sudca",
+   "akuz": "sudcu",
+   "rod": "m",
+   "sorty": [
+    "Osoba"
+   ]
+  },
+  {
+   "kluc": "law:zmluva",
+   "domena": "law",
+   "nom": "zmluva",
+   "akuz": "zmluvu",
+   "rod": "ž",
+   "sorty": [
+    "Dokument"
+   ]
+  },
+  {
+   "kluc": "law:žaloba",
+   "domena": "law",
+   "nom": "žaloba",
+   "akuz": "žalobu",
+   "rod": "ž",
+   "sorty": [
+    "Dokument",
+    "Súťaž"
+   ]
+  },
+  {
+   "kluc": "it:server",
+   "domena": "it",
+   "nom": "server",
+   "akuz": "server",
+   "rod": "m",
+   "sorty": [
+    "Systém"
+   ]
+  },
+  {
+   "kluc": "it:databáza",
+   "domena": "it",
+   "nom": "databáza",
+   "akuz": "databázu",
+   "rod": "ž",
+   "sorty": [
+    "Systém"
+   ]
+  },
+  {
+   "kluc": "it:používateľ",
+   "domena": "it",
+   "nom": "používateľ",
+   "akuz": "používateľa",
+   "rod": "m",
+   "sorty": [
+    "Osoba"
+   ]
+  },
+  {
+   "kluc": "gas:kuchár",
+   "domena": "gas",
+   "nom": "kuchár",
+   "akuz": "kuchára",
+   "rod": "m",
+   "sorty": [
+    "Osoba"
+   ]
+  },
+  {
+   "kluc": "gas:jedlo",
+   "domena": "gas",
+   "nom": "jedlo",
+   "akuz": "jedlo",
+   "rod": "s",
+   "sorty": [
+    "Jedlo"
+   ]
+  },
+  {
+   "kluc": "gas:recept",
+   "domena": "gas",
+   "nom": "recept",
+   "akuz": "recept",
+   "rod": "m",
+   "sorty": [
+    "Dokument"
+   ]
+  },
+  {
+   "kluc": "spo:hráč",
+   "domena": "spo",
+   "nom": "hráč",
+   "akuz": "hráča",
+   "rod": "m",
+   "sorty": [
+    "Osoba"
+   ]
+  },
+  {
+   "kluc": "spo:zápas",
+   "domena": "spo",
+   "nom": "zápas",
+   "akuz": "zápas",
+   "rod": "m",
+   "sorty": [
+    "Udalosť",
+    "Súťaž"
+   ]
+  },
+  {
+   "kluc": "spo:tím",
+   "domena": "spo",
+   "nom": "tím",
+   "akuz": "tím",
+   "rod": "m",
+   "sorty": [
+    "Skupina"
+   ]
+  },
+  {
+   "kluc": "nat:strom",
+   "domena": "nat",
+   "nom": "strom",
+   "akuz": "strom",
+   "rod": "m",
+   "sorty": [
+    "Rastlina"
+   ]
+  },
+  {
+   "kluc": "nat:rieka",
+   "domena": "nat",
+   "nom": "rieka",
+   "akuz": "rieku",
+   "rod": "ž",
+   "sorty": [
+    "Miesto"
+   ]
+  },
+  {
+   "kluc": "nat:vetva",
+   "domena": "nat",
+   "nom": "vetva",
+   "akuz": "vetvu",
+   "rod": "ž",
+   "sorty": [
+    "Rastlina"
+   ]
+  }
+ ],
+ "prisudky": [
+  {
+   "kluc": "biz:VIP",
+   "domena": "biz",
+   "symbol": "VIP",
+   "druh": "spona",
+   "tvar": "VIP",
+   "arita": 1,
+   "argumenty": [
+    [
+     "Osoba"
+    ]
+   ],
+   "zvratne": false,
+   "doplnok": ""
+  },
+  {
+   "kluc": "biz:Zľava",
+   "domena": "biz",
+   "symbol": "Zľava",
+   "druh": "sloveso",
+   "tvar": "dostane",
+   "arita": 1,
+   "argumenty": [
+    [
+     "Osoba"
+    ]
+   ],
+   "zvratne": false,
+   "doplnok": "zľavu"
+  },
+  {
+   "kluc": "biz:Zaplatená",
+   "domena": "biz",
+   "symbol": "Zaplatená",
+   "druh": "adj",
+   "tvar": "zaplaten",
+   "arita": 1,
+   "argumenty": [
+    [
+     "Dokument"
+    ]
+   ],
+   "zvratne": false,
+   "doplnok": ""
+  },
+  {
+   "kluc": "met:Prší",
+   "domena": "met",
+   "symbol": "Prší",
+   "druh": "nulove",
+   "tvar": "prší",
+   "arita": 0,
+   "argumenty": [],
+   "zvratne": false,
+   "doplnok": ""
+  },
+  {
+   "kluc": "met:Mokrá",
+   "domena": "met",
+   "symbol": "Mokrá",
+   "druh": "adj",
+   "tvar": "mokr",
+   "arita": 1,
+   "argumenty": [
+    [
+     "Miesto",
+     "Vozidlo",
+     "Rastlina",
+     "Počasie",
+     "Osoba"
+    ]
+   ],
+   "zvratne": false,
+   "doplnok": ""
+  },
+  {
+   "kluc": "met:KlesáTeplota",
+   "domena": "met",
+   "symbol": "KlesáTeplota",
+   "druh": "nulove",
+   "tvar": "klesá teplota",
+   "arita": 0,
+   "argumenty": [],
+   "zvratne": false,
+   "doplnok": ""
+  },
+  {
+   "kluc": "edu:Učí",
+   "domena": "edu",
+   "symbol": "Učí",
+   "druh": "sloveso",
+   "tvar": "učí",
+   "arita": 2,
+   "argumenty": [
+    [
+     "Osoba"
+    ],
+    [
+     "Osoba"
+    ]
+   ],
+   "zvratne": false,
+   "doplnok": ""
+  },
+  {
+   "kluc": "edu:Hodnotený",
+   "domena": "edu",
+   "symbol": "Hodnotený",
+   "druh": "adj",
+   "tvar": "hodnoten",
+   "arita": 1,
+   "argumenty": [
+    [
+     "Osoba",
+     "Udalosť"
+    ]
+   ],
+   "zvratne": false,
+   "doplnok": ""
+  },
+  {
+   "kluc": "edu:Pripravený",
+   "domena": "edu",
+   "symbol": "Pripravený",
+   "druh": "adj",
+   "tvar": "pripraven",
+   "arita": 1,
+   "argumenty": [
+    [
+     "Osoba",
+     "Jedlo",
+     "Udalosť",
+     "Systém",
+     "Vozidlo",
+     "Skupina"
+    ]
+   ],
+   "zvratne": false,
+   "doplnok": ""
+  },
+  {
+   "kluc": "tra:Stojí",
+   "domena": "tra",
+   "symbol": "Stojí",
+   "druh": "sloveso",
+   "tvar": "stojí",
+   "arita": 1,
+   "argumenty": [
+    [
+     "Vozidlo",
+     "Osoba",
+     "Systém"
+    ]
+   ],
+   "zvratne": false,
+   "doplnok": ""
+  },
+  {
+   "kluc": "tra:Preplnená",
+   "domena": "tra",
+   "symbol": "Preplnená",
+   "druh": "adj",
+   "tvar": "preplnen",
+   "arita": 1,
+   "argumenty": [
+    [
+     "Miesto",
+     "Vozidlo",
+     "Systém"
+    ]
+   ],
+   "zvratne": false,
+   "doplnok": ""
+  },
+  {
+   "kluc": "tra:Zlomí",
+   "domena": "tra",
+   "symbol": "Zlomí",
+   "druh": "sloveso",
+   "tvar": "zlomí",
+   "arita": 1,
+   "argumenty": [
+    [
+     "Rastlina"
+    ]
+   ],
+   "zvratne": true,
+   "doplnok": ""
+  },
+  {
+   "kluc": "med:Berie",
+   "domena": "med",
+   "symbol": "Berie",
+   "druh": "sloveso",
+   "tvar": "berie",
+   "arita": 2,
+   "argumenty": [
+    [
+     "Osoba"
+    ],
+    [
+     "Liek"
+    ]
+   ],
+   "zvratne": false,
+   "doplnok": ""
+  },
+  {
+   "kluc": "med:Alergický",
+   "domena": "med",
+   "symbol": "Alergický",
+   "druh": "adj",
+   "tvar": "alergick",
+   "arita": 2,
+   "argumenty": [
+    [
+     "Osoba"
+    ],
+    [
+     "Liek",
+     "Jedlo"
+    ]
+   ],
+   "zvratne": false,
+   "doplnok": "na"
+  },
+  {
+   "kluc": "med:Diagnostikovaný",
+   "domena": "med",
+   "symbol": "Diagnostikovaný",
+   "druh": "adj",
+   "tvar": "diagnostikovan",
+   "arita": 1,
+   "argumenty": [
+    [
+     "Osoba"
+    ]
+   ],
+   "zvratne": false,
+   "doplnok": ""
+  },
+  {
+   "kluc": "law:Podpíše",
+   "domena": "law",
+   "symbol": "Podpíše",
+   "druh": "sloveso",
+   "tvar": "podpíše",
+   "arita": 2,
+   "argumenty": [
+    [
+     "Osoba"
+    ],
+    [
+     "Dokument"
+    ]
+   ],
+   "zvratne": false,
+   "doplnok": ""
+  },
+  {
+   "kluc": "law:Platná",
+   "domena": "law",
+   "symbol": "Platná",
+   "druh": "adj",
+   "tvar": "platn",
+   "arita": 1,
+   "argumenty": [
+    [
+     "Dokument"
+    ]
+   ],
+   "zvratne": false,
+   "doplnok": ""
+  },
+  {
+   "kluc": "law:Zamietne",
+   "domena": "law",
+   "symbol": "Zamietne",
+   "druh": "sloveso",
+   "tvar": "zamietne",
+   "arita": 2,
+   "argumenty": [
+    [
+     "Osoba"
+    ],
+    [
+     "Dokument"
+    ]
+   ],
+   "zvratne": false,
+   "doplnok": ""
+  },
+  {
+   "kluc": "it:Beží",
+   "domena": "it",
+   "symbol": "Beží",
+   "druh": "sloveso",
+   "tvar": "beží",
+   "arita": 1,
+   "argumenty": [
+    [
+     "Systém",
+     "Vozidlo",
+     "Osoba"
+    ]
+   ],
+   "zvratne": false,
+   "doplnok": ""
+  },
+  {
+   "kluc": "it:Dostupná",
+   "domena": "it",
+   "symbol": "Dostupná",
+   "druh": "adj",
+   "tvar": "dostupn",
+   "arita": 1,
+   "argumenty": [
+    [
+     "Systém",
+     "Osoba",
+     "Liek",
+     "Jedlo"
+    ]
+   ],
+   "zvratne": false,
+   "doplnok": ""
+  },
+  {
+   "kluc": "it:Odpovie",
+   "domena": "it",
+   "symbol": "Odpovie",
+   "druh": "sloveso",
+   "tvar": "odpovie",
+   "arita": 1,
+   "argumenty": [
+    [
+     "Systém",
+     "Osoba"
+    ]
+   ],
+   "zvratne": false,
+   "doplnok": ""
+  },
+  {
+   "kluc": "gas:Pripraví",
+   "domena": "gas",
+   "symbol": "Pripraví",
+   "druh": "sloveso",
+   "tvar": "pripraví",
+   "arita": 2,
+   "argumenty": [
+    [
+     "Osoba"
+    ],
+    [
+     "Jedlo",
+     "Udalosť",
+     "Dokument",
+     "Liek"
+    ]
+   ],
+   "zvratne": false,
+   "doplnok": ""
+  },
+  {
+   "kluc": "gas:Pikantné",
+   "domena": "gas",
+   "symbol": "Pikantné",
+   "druh": "adj",
+   "tvar": "pikantn",
+   "arita": 1,
+   "argumenty": [
+    [
+     "Jedlo"
+    ]
+   ],
+   "zvratne": false,
+   "doplnok": ""
+  },
+  {
+   "kluc": "gas:Obsahuje",
+   "domena": "gas",
+   "symbol": "Obsahuje",
+   "druh": "sloveso",
+   "tvar": "obsahuje",
+   "arita": 2,
+   "argumenty": [
+    [
+     "Jedlo",
+     "Dokument",
+     "Systém"
+    ],
+    [
+     "Liek",
+     "Jedlo",
+     "Dokument"
+    ]
+   ],
+   "zvratne": false,
+   "doplnok": ""
+  },
+  {
+   "kluc": "spo:Vyhrá",
+   "domena": "spo",
+   "symbol": "Vyhrá",
+   "druh": "sloveso",
+   "tvar": "vyhrá",
+   "arita": 2,
+   "argumenty": [
+    [
+     "Osoba",
+     "Skupina"
+    ],
+    [
+     "Súťaž"
+    ]
+   ],
+   "zvratne": false,
+   "doplnok": ""
+  },
+  {
+   "kluc": "spo:Unavený",
+   "domena": "spo",
+   "symbol": "Unavený",
+   "druh": "adj",
+   "tvar": "unaven",
+   "arita": 1,
+   "argumenty": [
+    [
+     "Osoba",
+     "Skupina"
+    ]
+   ],
+   "zvratne": false,
+   "doplnok": ""
+  },
+  {
+   "kluc": "spo:Skóruje",
+   "domena": "spo",
+   "symbol": "Skóruje",
+   "druh": "sloveso",
+   "tvar": "skóruje",
+   "arita": 1,
+   "argumenty": [
+    [
+     "Osoba",
+     "Skupina"
+    ]
+   ],
+   "zvratne": false,
+   "doplnok": ""
+  },
+  {
+   "kluc": "nat:Rastie",
+   "domena": "nat",
+   "symbol": "Rastie",
+   "druh": "sloveso",
+   "tvar": "rastie",
+   "arita": 1,
+   "argumenty": [
+    [
+     "Rastlina"
+    ]
+   ],
+   "zvratne": false,
+   "doplnok": ""
+  },
+  {
+   "kluc": "nat:Vysychá",
+   "domena": "nat",
+   "symbol": "Vysychá",
+   "druh": "sloveso",
+   "tvar": "vysychá",
+   "arita": 1,
+   "argumenty": [
+    [
+     "Miesto",
+     "Rastlina"
+    ]
+   ],
+   "zvratne": false,
+   "doplnok": ""
+  },
+  {
+   "kluc": "nat:Ohne",
+   "domena": "nat",
+   "symbol": "Ohne",
+   "druh": "sloveso",
+   "tvar": "ohne",
+   "arita": 1,
+   "argumenty": [
+    [
+     "Rastlina"
+    ]
+   ],
+   "zvratne": true,
+   "doplnok": ""
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "pocet": 1000000,
+ "seed": 42,
+ "typovo_spravnych_atomov": 501,
+ "jedna_domena_vycerpana_pre": [
+  "T01_ak",
+  "T02_ak_a",
+  "T03_ak_alebo",
+  "T04_inak",
+  "T06_a",
+  "T07_alebo",
+  "T08_ale",
+  "T09_retaz",
+  "T10_ak_za",
+  "T11_iba_ak",
+  "T12_ak_oboje",
+  "T13_ak_ak"
+ ],
+ "atomov_v_jednej_domene": {
+  "biz": 4,
+  "edu": 8,
+  "gas": 5,
+  "it": 9,
+  "law": 6,
+  "med": 3,
+  "met": 5,
+  "nat": 7,
+  "spo": 6,
+  "tra": 5
+ },
+ "sablona": {
+  "T01_ak": 76924,
+  "T02_ak_a": 76923,
+  "T03_ak_alebo": 76923,
+  "T04_inak": 76923,
+  "T05_match3": 76923,
+  "T06_a": 76923,
+  "T07_alebo": 76923,
+  "T08_ale": 76923,
+  "T09_retaz": 76923,
+  "T10_ak_za": 76923,
+  "T11_iba_ak": 76923,
+  "T12_ak_oboje": 76923,
+  "T13_ak_ak": 76923
+ },
+ "jedna_domena": {
+  "False": 893470,
+  "True": 106530
+ },
+ "pocet_domen": {
+  "1": 106530,
+  "10": 12,
+  "2": 23910,
+  "3": 164734,
+  "4": 323790,
+  "5": 254040,
+  "6": 101007,
+  "7": 22454,
+  "8": 3141,
+  "9": 382
+ },
+ "domena": {
+  "biz": 515623,
+  "edu": 577539,
+  "gas": 673572,
+  "it": 429752,
+  "law": 641696,
+  "med": 487621,
+  "met": 90461,
+  "nat": 79349,
+  "spo": 380998,
+  "tra": 129207
+ }
+}

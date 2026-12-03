@@ -1,0 +1,282 @@
+{
+ "trvanie_s": 48.4,
+ "pozitivne": {
+  "vety": 1000000,
+  "f2_ok": 1000000,
+  "f4b_ok": 1000000
+ },
+ "pozitivne_zlyhania_ukazka": [],
+ "oficialny_validator_pozitivne": {
+  "dokumentov": 1000000,
+  "valid": 1000000,
+  "tier": {
+   "Platinum": 1000000
+  },
+  "chyby": {},
+  "delta_min": 0.82,
+  "delta_max": 0.91,
+  "delta_avg": 0.855
+ },
+ "negativne_matica": {
+  "aisp ⊘-arity → ⊘-arity": 10000,
+  "aisp ⊘-disj → ⊘-disj": 7692,
+  "aisp ⊘-exh → ⊘-exh": 10000,
+  "aisp ⊘-impl → ⊘-impl": 10000,
+  "aisp ⊘-lex → ⊘-lex": 10000,
+  "aisp ⊘-map → ⊘-map": 10000,
+  "aisp ⊘-neg → ⊘-neg": 10000,
+  "aisp ⊘-sort → ⊘-sort": 10000,
+  "sk ⊘-arity → ⊘-arity": 10000,
+  "sk ⊘-lex → ⊘-lex": 10000,
+  "sk ⊘-sort → ⊘-sort": 10000,
+  "sk ⊘-zhoda → ⊘-zhoda": 10000
+ },
+ "negativne_zle_ukazka": [],
+ "oficialny_validator_pokazene_aisp": {
+  "dokumentov": 77692,
+  "valid": 77692,
+  "tier": {
+   "Platinum": 77692
+  },
+  "chyby": {},
+  "delta_min": 0.82,
+  "delta_max": 0.91,
+  "delta_avg": 0.86
+ },
+ "referencne_30": {
+  "ok": 14,
+  "kody": {
+   "⊘-lex": 10,
+   "OK": 14,
+   "⊘-arity": 6
+  },
+  "vety": [
+   {
+    "id": 1,
+    "sk": "Ak je zákazník VIP, dostane zľavu 30 %.",
+    "vysledok": "⊘-lex",
+    "sprava": "⊘-lex: neznámy predmet '30'"
+   },
+   {
+    "id": 2,
+    "sk": "Ak prší, cesta je mokrá.",
+    "vysledok": "OK",
+    "sablona": "T01_ak",
+    "aisp": [
+     "met:Prší⇒met:Mokrá(tra:cesta)"
+    ]
+   },
+   {
+    "id": 3,
+    "sk": "Ak učiteľ učí študenta, študent je hodnotený.",
+    "vysledok": "OK",
+    "sablona": "T01_ak",
+    "aisp": [
+     "edu:Učí(edu:učiteľ,edu:študent)⇒edu:Hodnotený(edu:študent)"
+    ]
+   },
+   {
+    "id": 4,
+    "sk": "Ak auto stojí, cesta je preplnená.",
+    "vysledok": "OK",
+    "sablona": "T01_ak",
+    "aisp": [
+     "tra:Stojí(tra:auto)⇒tra:Preplnená(tra:cesta)"
+    ]
+   },
+   {
+    "id": 5,
+    "sk": "Ak pacient berie liek, liek je alergický.",
+    "vysledok": "⊘-arity",
+    "sprava": "⊘-arity: med:Alergický má aritu 2, dostal 1 argument(y)"
+   },
+   {
+    "id": 6,
+    "sk": "Ak sudca podpíše zmluvu, zmluva je platná.",
+    "vysledok": "OK",
+    "sablona": "T01_ak",
+    "aisp": [
+     "law:Podpíše(law:sudca,law:zmluva)⇒law:Platná(law:zmluva)"
+    ]
+   },
+   {
+    "id": 7,
+    "sk": "Ak server beží, databáza je dostupná.",
+    "vysledok": "OK",
+    "sablona": "T01_ak",
+    "aisp": [
+     "it:Beží(it:server)⇒it:Dostupná(it:databáza)"
+    ]
+   },
+   {
+    "id": 8,
+    "sk": "Ak kuchár pripraví jedlo, jedlo je pikantné.",
+    "vysledok": "OK",
+    "sablona": "T01_ak",
+    "aisp": [
+     "gas:Pripraví(gas:kuchár,gas:jedlo)⇒gas:Pikantné(gas:jedlo)"
+    ]
+   },
+   {
+    "id": 9,
+    "sk": "Ak hráč skóruje, tím vyhrá.",
+    "vysledok": "⊘-arity",
+    "sprava": "⊘-arity: spo:Vyhrá má aritu 2, dostal 1 argument(y)"
+   },
+   {
+    "id": 10,
+    "sk": "Ak strom rastie, rieka vysychá.",
+    "vysledok": "OK",
+    "sablona": "T01_ak",
+    "aisp": [
+     "nat:Rastie(nat:strom)⇒nat:Vysychá(nat:rieka)"
+    ]
+   },
+   {
+    "id": 11,
+    "sk": "Ak zákazník dostane zľavu a faktúra je zaplatená, objednávka je platná.",
+    "vysledok": "OK",
+    "sablona": "T02_ak_a",
+    "aisp": [
+     "biz:Zľava(biz:zákazník)∧biz:Zaplatená(biz:faktúra)⇒law:Platná(biz:objednávka)"
+    ]
+   },
+   {
+    "id": 12,
+    "sk": "Ak prší a sneží, cesta je mokrá.",
+    "vysledok": "⊘-lex",
+    "sprava": "⊘-lex: nenašiel som jedno známe sloveso v 'sneží' (neznáme: sneží)"
+   },
+   {
+    "id": 13,
+    "sk": "Ak učiteľ učí a študent je pripravený, skúška je hodnotená.",
+    "vysledok": "⊘-arity",
+    "sprava": "⊘-arity: edu:Učí má aritu 2, dostal 1 argument(y)"
+   },
+   {
+    "id": 14,
+    "sk": "Ak vlak stojí a auto stojí, cesta je preplnená.",
+    "vysledok": "OK",
+    "sablona": "T02_ak_a",
+    "aisp": [
+     "tra:Stojí(tra:vlak)∧tra:Stojí(tra:auto)⇒tra:Preplnená(tra:cesta)"
+    ]
+   },
+   {
+    "id": 15,
+    "sk": "Ak pacient berie liek a je alergický na liek, diagnóza je neistá.",
+    "vysledok": "⊘-lex",
+    "sprava": "⊘-lex: neznámy prísudok 'neistá'"
+   },
+   {
+    "id": 16,
+    "sk": "Ak sudca zamietne žalobu a zmluva je platná, žaloba je neplatná.",
+    "vysledok": "⊘-lex",
+    "sprava": "⊘-lex: neznámy prísudok 'neplatná'"
+   },
+   {
+    "id": 17,
+    "sk": "Ak server beží a databáza odpovie, používateľ je spokojný.",
+    "vysledok": "⊘-lex",
+    "sprava": "⊘-lex: neznámy prísudok 'spokojný'"
+   },
+   {
+    "id": 18,
+    "sk": "Ak kuchár pripraví jedlo a jedlo obsahuje korenie, jedlo je pikantné.",
+    "vysledok": "⊘-lex",
+    "sprava": "⊘-lex: neznámy predmet 'korenie'"
+   },
+   {
+    "id": 19,
+    "sk": "Ak je hráč unavený a tím skóruje, tím vyhrá.",
+    "vysledok": "⊘-arity",
+    "sprava": "⊘-arity: spo:Vyhrá má aritu 2, dostal 1 argument(y)"
+   },
+   {
+    "id": 20,
+    "sk": "Ak strom rastie a rieka vysychá, vetva sa ohne.",
+    "vysledok": "OK",
+    "sablona": "T02_ak_a",
+    "aisp": [
+     "nat:Rastie(nat:strom)∧nat:Vysychá(nat:rieka)⇒nat:Ohne(nat:vetva)"
+    ]
+   },
+   {
+    "id": 21,
+    "sk": "Ak prší, vezmi si dáždnik; ak sneží, vezmi si kabát; inak vyjdi len tak.",
+    "vysledok": "⊘-lex",
+    "sprava": "⊘-lex: nenašiel som jedno známe sloveso v 'vezmi si dáždnik' (neznáme: vezmi, si, dáždnik)"
+   },
+   {
+    "id": 22,
+    "sk": "Ak je zákazník VIP, dostane 30 %; ak je normálny, 10 %; inak 0 %.",
+    "vysledok": "⊘-lex",
+    "sprava": "⊘-lex: neznámy predmet '30'"
+   },
+   {
+    "id": 23,
+    "sk": "Ak učiteľ učí, študent je hodnotený; ak neučí, študent nie je hodnotený.",
+    "vysledok": "⊘-arity",
+    "sprava": "⊘-arity: edu:Učí má aritu 2, dostal 1 argument(y)"
+   },
+   {
+    "id": 24,
+    "sk": "Ak auto stojí, cesta je preplnená; ak ide, cesta je voľná.",
+    "vysledok": "⊘-lex",
+    "sprava": "⊘-lex: nenašiel som jedno známe sloveso v 'ide' (neznáme: ide)"
+   },
+   {
+    "id": 25,
+    "sk": "Ak pacient berie liek, je liečený; ak neberie, nie je liečený.",
+    "vysledok": "⊘-lex",
+    "sprava": "⊘-lex: neznámy prísudok 'liečený'"
+   },
+   {
+    "id": 26,
+    "sk": "Ak sudca podpíše zmluvu, zmluva je platná; ak nepodpíše, nie je platná.",
+    "vysledok": "OK",
+    "sablona": "T13_ak_ak",
+    "aisp": [
+     "law:Podpíše(law:sudca,law:zmluva)⇒law:Platná(law:zmluva)",
+     "¬law:Podpíše(law:sudca,law:zmluva)⇒¬law:Platná(law:zmluva)"
+    ]
+   },
+   {
+    "id": 27,
+    "sk": "Ak server beží, databáza odpovie; ak nebeží, databáza neodpovie.",
+    "vysledok": "OK",
+    "sablona": "T13_ak_ak",
+    "aisp": [
+     "it:Beží(it:server)⇒it:Odpovie(it:databáza)",
+     "¬it:Beží(it:server)⇒¬it:Odpovie(it:databáza)"
+    ]
+   },
+   {
+    "id": 28,
+    "sk": "Ak kuchár pripraví jedlo, jedlo je pikantné; ak nepripraví, jedlo nie je pikantné.",
+    "vysledok": "OK",
+    "sablona": "T13_ak_ak",
+    "aisp": [
+     "gas:Pripraví(gas:kuchár,gas:jedlo)⇒gas:Pikantné(gas:jedlo)",
+     "¬gas:Pripraví(gas:kuchár,gas:jedlo)⇒¬gas:Pikantné(gas:jedlo)"
+    ]
+   },
+   {
+    "id": 29,
+    "sk": "Ak hráč skóruje, tím vyhrá; ak neskóruje, tím nevyhrá.",
+    "vysledok": "⊘-arity",
+    "sprava": "⊘-arity: spo:Vyhrá má aritu 2, dostal 1 argument(y)"
+   },
+   {
+    "id": 30,
+    "sk": "Ak strom rastie, rieka vysychá; ak nerastie, rieka nevysychá.",
+    "vysledok": "OK",
+    "sablona": "T13_ak_ak",
+    "aisp": [
+     "nat:Rastie(nat:strom)⇒nat:Vysychá(nat:rieka)",
+     "¬nat:Rastie(nat:strom)⇒¬nat:Vysychá(nat:rieka)"
+    ]
+   }
+  ]
+ }
+}
